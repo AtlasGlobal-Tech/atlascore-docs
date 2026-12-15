@@ -1,0 +1,16 @@
+# Mission board — active work packages
+
+Canonical priorities and acceptance criteria: [ROADMAP.md](ROADMAP.md). No assignment is implied by creating an issue. Claim a mission and coordinate paths before coding.
+
+| Mission | Issue | State |
+|---|---|---|
+| AC-000 | Architecture baseline v1.0 | Published |
+| AC-001 | [Engine #2](https://github.com/AtlasGlobal-Tech/atlascore-engine/issues/2) | Open — BRAIN review |
+| AC-002 | [Landing #2](https://github.com/AtlasGlobal-Tech/atlascore-landingpage/issues/2) | Open — visual/domain |
+| AC-003 | [Engine #3](https://github.com/AtlasGlobal-Tech/atlascore-engine/issues/3) | Open — isolated sandbox |
+| AC-004 | [Console #1](https://github.com/AtlasGlobal-Tech/atlascore-console/issues/1) | Open — DEMO validation/BFF |
+| AC-005 | [Engine #4](https://github.com/AtlasGlobal-Tech/atlascore-engine/issues/4) | Open — client contract |
+| AC-006 | [Checkout #1](https://github.com/AtlasGlobal-Tech/checkout-multi-brand/issues/1) | Open — first sandbox lifecycle |
+| AC-008 | [Wallet #1](https://github.com/AtlasGlobal-Tech/atlaswallet-core/issues/1) | Open — testnet adapter design |
+
+AC-007/009–013 remain future work packages pending prerequisites; no work or release claimed. Private repository issues require authorized access. Status as recorded 2026-12-15; use live issues for current state.
