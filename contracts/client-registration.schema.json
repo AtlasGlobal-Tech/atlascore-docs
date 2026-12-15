@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AtlasCore client registration",
+  "description": "Proposta v1; não implementada no runtime atual.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "clientId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tenantId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "applicationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "environment": {
+      "enum": [
+        "sandbox",
+        "staging",
+        "production"
+      ]
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "allowedBrands": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "uniqueItems": true,
+      "maxItems": 32
+    },
+    "requestedScopes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "uniqueItems": true,
+      "maxItems": 32
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "reviewed",
+        "active",
+        "suspended"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "clientId",
+    "tenantId",
+    "applicationId",
+    "environment",
+    "displayName",
+    "allowedBrands",
+    "requestedScopes",
+    "status"
+  ]
+}

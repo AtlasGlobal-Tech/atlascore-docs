@@ -1,3 +1,33 @@
-# AtlasCore — Documentação canónica
+# AtlasCore — Architecture Bible
+**Baseline v1.0 · 15 dezembro 2026 · decisões estratégicas ratificadas pelo proprietário.**
 
-Versão 1.0 · 15 dezembro 2026 · arquitetura aprovada pelo proprietário. O índice técnico será organizado neste repositório; o manifesto institucional permanece em [AtlasGlobal-Tech/.GitHub](https://github.com/AtlasGlobal-Tech/.GitHub).
+AtlasCore é uma infraestrutura tecnológica privada AI-Native para orquestração de dados e operações, inteligência operacional, telemetria watch-only e execução agêntica governada. Pagamentos são a primeira vertical, não a identidade exclusiva do produto.
+
+![Mapa de arquitetura](assets/atlascore-system.svg)
+
+## Índice de referência
+| Documento | Finalidade |
+|---|---|
+| [Decisões AC-D01–D10](architecture/DECISIONS.md) | Regras ratificadas e decisões ainda pendentes |
+| [Arquitetura de sistema](architecture/SYSTEM.md) | Fronteiras, componentes, dependências, deployment |
+| [Fluxos](architecture/FLOWS.md) | Pagamentos, telemetria, agentes e recuperação |
+| [Modelo de dados](architecture/DATA.md) | Modelo físico existente e extensão lógica futura |
+| [Contratos](contracts/README.md) | API atual, contratos propostos e schemas |
+| [Segurança e governança](governance/SECURITY.md) | Ameaças, controlos, segregação e auditoria |
+| [Pilotos e clientes](delivery/CLIENTS.md) | DePix.Center, PagarPix.org e consumidores externos |
+| [Roadmap e gates](delivery/ROADMAP.md) | Missões, dependências, evidências e critérios |
+| [Estado verificado](delivery/STATUS.md) | Código, CI, limites e lacunas |
+| [Protocolo de agentes](AGENTS.md) | Coordenação GPT/Gemini e engenharia |
+| [Glossário](GLOSSARY.md) | Vocabulário comum |
+| [Changelog](CHANGELOG.md) | Histórico da documentação |
+
+## Fonte de verdade
+- [.GitHub](https://github.com/AtlasGlobal-Tech/.GitHub): manifesto público e governança institucional.
+- Este repositório: arquitetura transversal, decisões, interfaces e critérios. Não contém dados de produção.
+- Cada repositório de software: contrato executável, migrações reais, testes e evidência da versão.
+- Em divergência, declarar o desvio: o contrato em execução não muda por alteração documental. Decisões aprovadas orientam o alvo; não provam implementação.
+
+**Classificação:** público e sanitizado. Nada de segredos, dados de clientes, contas, endereços de carteira reais, configuração privada, preços negociados ou dossiers KYB. Evidências sensíveis ficam em ambiente privado, com referência opaca no registo autorizado.
+
+## Estado
+Fundação sandbox, sem serviço financeiro live. A arquitetura alvo inclui funcionalidades ainda não entregues. Aprovação arquitetural não autoriza produção, assinatura, movimentação de ativos, despesa ou migração de clientes.

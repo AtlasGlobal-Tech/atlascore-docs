@@ -1,0 +1,28 @@
+# Registo de decisões · AC-ADR-001
+Ratificação: 15 dezembro 2026, pelo proprietário do projeto, em alinhamento com a revisão GPT/Gemini. Estado: **aceite** para direção de arquitetura, não para release live.
+
+| ID | Decisão ratificada | Consequência |
+|---|---|---|
+| AC-D01 | AtlasCore é infraestrutura AI-Native (opção C) | Pagamentos são primeira vertical; núcleo reutilizável |
+| AC-D02 | Engine e BRAIN complementares e separados logicamente | BRAIN não bloqueia pagamento nem altera estados financeiros diretamente |
+| AC-D03 | AtlasWallet especializado em watch-only e assinatura externa | Sem seed/chave privada de cliente no servidor; PSET é objetivo futuro |
+| AC-D04 | Frentes comerciais distintas sobre recursos partilhados | Tenant, aplicação, merchant e marca são conceitos distintos |
+| AC-D05 | Hermes/OHM como workforce governada | Leitura primeiro; propostas e executor autorizado depois |
+| AC-D06 | Console privado de operação humana | Repositório dedicado; sem acesso direto à DB a partir do browser |
+| AC-D07 | VPS privada para runtime e agentes; Vercel para interfaces | Topologia alvo, não prova de infraestrutura configurada |
+| AC-D08 | XPAY.Expert, MBWAY.PRO e restantes plataformas próprias atuam como clientes/parceiros potenciais | Não são módulos internos; contratos API, isolamento e onboarding equivalentes aos de terceiros |
+| AC-D09 | DePix.Center e PagarPix.org, em GenesisAlpha, são os dois primeiros pilotos selecionados | Um trilho e uma jornada por piloto; nenhuma ligação/produção presumida |
+| AC-D10 | Segregação societária, contabilística e operacional | Titularidade, controlo, licenças e fluxos sujeitos à validação responsável |
+
+**Decisão organizacional adicional:** .GitHub é manifesto público para parceiros/auditores; atlascore-docs é Bíblia técnica; atlascore-console é cockpit privado.
+
+## Regras imutáveis sem nova ADR
+1. Autenticação determina tenant; nunca confiar em tenantId ou marca fornecidos como autorização.
+2. Estado financeiro provém de evidência validada pelo Engine; memória, LLM e telemetria não são prova de pagamento.
+3. Fail closed em autenticação, políticas e aprovações; falha do BRAIN não interrompe o processamento determinístico.
+4. Separar desenvolvimento, sandbox, staging e produção; nenhum segredo real no Git.
+5. Independência de provider, neutralidade de marcas e autorização explícita por cliente.
+6. Não fundir plataformas GenesisAlpha no AtlasCore nem mudar os seus contratos sem ADR e autorização.
+
+## Decisões pendentes
+D11: ordem técnica dos dois pilotos e primeiro contrato de provider/rail; D12: infraestrutura concreta, DB e domínios de API/console; D13: identidade/scopes de agentes e aprovação persistente; D14: classificação legal e modelo de fluxo por jurisdição; D15: billing SaaS e regras de settlement; D16: redes/ativos e signer escolhido. A sequência PagarPix sandbox antes de DePix testnet é recomendação de engenharia, não decisão comercial já ratificada.
