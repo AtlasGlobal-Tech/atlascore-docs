@@ -16,6 +16,7 @@ AtlasCore é uma infraestrutura tecnológica privada AI-Native para orquestraç�
 | [Segurança e governança](governance/SECURITY.md) | Ameaças, controlos, segregação e auditoria |
 | [Pilotos e clientes](delivery/CLIENTS.md) | DePix.Center, PagarPix.org e consumidores externos |
 | [Roadmap e gates](delivery/ROADMAP.md) | Missões, dependências, evidências e critérios |
+| [Quadro de missões](delivery/MISSIONS.md) | Issues de execução e estado inicial |
 | [Estado verificado](delivery/STATUS.md) | Código, CI, limites e lacunas |
 | [Protocolo de agentes](AGENTS.md) | Coordenação GPT/Gemini e engenharia |
 | [Glossário](GLOSSARY.md) | Vocabulário comum |
