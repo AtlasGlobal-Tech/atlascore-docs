@@ -6,8 +6,8 @@
 | atlaswallet-core | primitives de endereço e metadata, sem adapter real | [6d104c9](https://github.com/AtlasGlobal-Tech/atlaswallet-core/commit/6d104c9f75ee76597e88043200ec5e53ad71775e) |
 | checkout-multi-brand | viewer sandbox, sem deploy verificado | [609f2be](https://github.com/AtlasGlobal-Tech/checkout-multi-brand/commit/609f2bedae13fe3fab823d87228b3bf3d936f959) |
 | atlascore-landingpage | site estático em main; deploy Vercel READY reportado na auditoria anterior | [03a4ea8](https://github.com/AtlasGlobal-Tech/atlascore-landingpage/commit/03a4ea839a7fadd3f8c719ed096663cce18824d6), [CI](https://github.com/AtlasGlobal-Tech/atlascore-landingpage/actions/runs/49377768933) |
-| atlascore-console | repo novo privado; especificação inicial | [repo](https://github.com/AtlasGlobal-Tech/atlascore-console) |
+| atlascore-console | DEMO estática read-only e especificação; sem runtime integrado; testes incluídos, execução pendente | [8e4a0cc](https://github.com/AtlasGlobal-Tech/atlascore-console/commit/8e4a0cce2dc87ea023fa6ba82b1ee69fdaccc95c) |
 | atlascore-docs | repo novo público; esta baseline | índice |
-| .GitHub | manifesto/handbook e governance | [repo](https://github.com/AtlasGlobal-Tech/.GitHub) |
+| .GitHub | manifesto institucional v1.0 publicado | [4dd1ae5](https://github.com/AtlasGlobal-Tech/.GitHub/commit/4dd1ae5859e12bebcb01fdedb23f919dc186683d) |
 
 CI é evidência de testes da revisão indicada, não auditoria externa. Visual acceptance de landing/checkout, domínio oficial, DB dedicada, VPS, isolamento runtime, provider real, chain telemetry, reconciliação, agent executor e produção não verificados/implementados conforme aplicável. Não repetir como facts as intenções de arquitetura. Atualizar por PR e evidência, não estimativas percentuais.
