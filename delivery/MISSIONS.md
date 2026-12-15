@@ -14,3 +14,9 @@ Canonical priorities and acceptance criteria: [ROADMAP.md](ROADMAP.md). No assig
 | AC-008 | [Wallet #1](https://github.com/AtlasGlobal-Tech/atlaswallet-core/issues/1) | Open — testnet adapter design |
 
 AC-007/009–013 remain future work packages pending prerequisites; no work or release claimed. Private repository issues require authorized access. Status as recorded 2026-12-15; use live issues for current state.
+
+## Client-side coordination (GenesisAlpha)
+- [PagarPix pilot #1](https://github.com/GenesisAlpha/pagarpix-platform/issues/1): sandbox client contract.
+- [DePix backend pilot #1](https://github.com/GenesisAlpha/depix-backend/issues/1): testnet watch-only integration.
+
+No product code or deployment in GenesisAlpha was changed by these issue creations.
