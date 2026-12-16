@@ -1,5 +1,5 @@
 # AtlasCore — Architecture Bible
-**Baseline v1.0 · 15 dezembro 2026 · decisões estratégicas ratificadas pelo proprietário.**
+**Baseline técnica v1.0.1 · estratégia de produto V2.0 aprovada em 16 dezembro 2026.**
 
 AtlasCore é uma infraestrutura tecnológica privada AI-Native para orquestração de dados e operações, inteligência operacional, telemetria watch-only e execução agêntica governada. Pagamentos são a primeira vertical, não a identidade exclusiva do produto.
 
@@ -8,6 +8,12 @@ AtlasCore é uma infraestrutura tecnológica privada AI-Native para orquestraç�
 ## Índice de referência
 | Documento | Finalidade |
 |---|---|
+| [Visão estratégica V2.0](strategy/VISION.md) | Portfólio e valor comercial |
+| [Build vs reuse](strategy/PRODUCT-PORTFOLIO.md) | Prioridades e limites de engenharia |
+| [Parceiros e tecnologias](strategy/PARTNER-MATRIX.md) | Avaliação pública sem dados de contas |
+| [Modelo operacional](strategy/LEGAL-OPERATING-MODEL.md) | Diligência e responsabilidades |
+| [AtlasWallet](architecture/WALLET-INFRASTRUCTURE.md) | LWK, node e prova testnet |
+| [MVP e gates](delivery/MVP-PRODUCTION.md) | Caminho para primeiro fluxo homologado |
 | [Decisões AC-D01–D10](architecture/DECISIONS.md) | Regras ratificadas e decisões ainda pendentes |
 | [Arquitetura de sistema](architecture/SYSTEM.md) | Fronteiras, componentes, dependências, deployment |
 | [Fluxos](architecture/FLOWS.md) | Pagamentos, telemetria, agentes e recuperação |

@@ -26,3 +26,6 @@ Ratificação: 15 dezembro 2026, pelo proprietário do projeto, em alinhamento c
 
 ## Decisões pendentes
 D11: ordem técnica dos dois pilotos e primeiro contrato de provider/rail; D12: infraestrutura concreta, DB e domínios de API/console; D13: identidade/scopes de agentes e aprovação persistente; D14: classificação legal e modelo de fluxo por jurisdição; D15: billing SaaS e regras de settlement; D16: redes/ativos e signer escolhido. A sequência PagarPix sandbox antes de DePix testnet é recomendação de engenharia, não decisão comercial já ratificada.
+
+## Estratégia de produto V2.0 — 16 dezembro 2026
+Aprovada pelo proprietário: [visão](../strategy/VISION.md), [portfólio](../strategy/PRODUCT-PORTFOLIO.md) e [MVP](../delivery/MVP-PRODUCTION.md). AC-D03 mantém a fronteira de assinatura externa, agora com objetivo de produto AtlasWallet Personal/Business/SDK e infraestrutura própria; AC-D09 mantém os dois pilotos, DePix.Center especializado em rampas e PagarPix wallet-first. Liquid é a primeira rede de avaliação; LWK é candidato técnico, não seleção final certificada. AC-D08 mantém PiXBrasil/XPAY como consumidores independentes. Ordem sugerida: runtime, carteira testnet e diligência de providers em paralelo; rota e live dependem de evidência e autorização. Sem alteração às regras de segurança ou autorização live.
