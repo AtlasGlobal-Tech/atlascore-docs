@@ -81,3 +81,10 @@ Proposta: containers separados por rede/credencial, PostgreSQL dedicado ou proje
 
 ## Falhas e degradação
 BRAIN, Hermes, notícias, indexadores e Console podem estar indisponíveis sem impedir um webhook válido. No alvo, outbox persistirá no mesmo commit que o evento de domínio; worker usará retry com backoff e quarentena. Ainda não implementado. Se provider falhar, criação fica recuperável e sem duplicação; se DB falhar, não confirmar alteração. Não assumir sucesso perante timeout; reconciliar. Observabilidade sem PII. O journal não constitui prova de settlement nem é um razão geral de dupla entrada.
+
+## Domínios propostos / direção de produto (16 dezembro)
+- atlascore.digital: comunicação institucional, sem segredos e sem serviço financeiro.
+- api.atlascore.lat: alvo de ingress de API, allowlist de rotas públicas e autenticação por credencial scoped. DNS existente não equivale a runtime pronto; smoke externo encontra falha TLS na origem (525).
+- console.atlascore.lat: nome proposto para operação humana autenticada por BFF/RBAC; não expor DEMO privada como controlo operacional. BRAIN e PostgreSQL ficam fora do ingress público.
+
+A biblioteca de conectores/rotas partilha identidade, contrato, auditoria e correlação. Mantém handlers financeiros determinísticos separados do processamento geral de dados. Ver [contrato de onboarding de providers](../contracts/PROVIDER-ONBOARDING.md).
