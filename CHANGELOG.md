@@ -8,3 +8,7 @@
 - XPAY/MBWAY e plataformas próprias são clientes, não módulos. Pilotos DePix.Center e PagarPix.org.
 - Separação manifesto, Bíblia e Console; contexto, fluxos, modelo de dados, contratos de referência, governance, roadmap e evidências.
 - Baseline documental; não altera estado live.
+
+## Estratégia V2.0 — 2026-12-16
+- Portfólio, parceiros candidatos, modelo de diligência, avaliação AtlasWallet LWK/Elements e gates MVP publicados; mantém baseline técnica v1.0.1.
+- Site institucional atualizado com páginas Ecosystem e Partners; CI e Vercel READY; domínio oficial e aceitação visual pendentes.
