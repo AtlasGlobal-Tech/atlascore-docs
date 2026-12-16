@@ -21,7 +21,7 @@ sequenceDiagram
   E-->>B: Evento normalizado (assíncrono)
   E->>P: Reconciliação independente
 ```
-Hoje: sandbox sintético retorna paymentCode=null, expiresAt=null, não há provider real, outbox, pagador form ou settlement. Alias generate no PR BRAIN apenas retorna a sessão. Não prometer QR pagável. Quando o provider exigir dados de pagador, definir campos mínimos, consentimento/base aplicável, retenção e transmissão segura; CPF não fica em URLs.
+Hoje: sandbox sintético retorna paymentCode=null, expiresAt=null, não há provider real, outbox, pagador form ou settlement. Alias generate consolidado em main apenas retorna a sessão. Não prometer QR pagável. Quando o provider exigir dados de pagador, definir campos mínimos, consentimento/base aplicável, retenção e transmissão segura; CPF não fica em URLs.
 
 ## 2. Telemetria e fundos
 ```mermaid
@@ -62,7 +62,7 @@ sequenceDiagram
     X->>A: Resultado
   end
 ```
-Hoje: PR BRAIN avalia regras e grava log; não possui executor nem aprovação humana persistente. O booleano approved existente significa permissão da avaliação, não ação concluída. Níveis: leitura, proposta, reversível limitada, financeiro sujeito a autorização. Conteúdo de notícias, GitHub, chat e webhooks é input não confiável, nunca instrução privilegiada.
+Hoje: BRAIN em main avalia regras para identidades scoped e grava log; não possui executor nem aprovação humana persistente. O booleano approved existente significa permissão da avaliação, não ação concluída. Níveis: leitura, proposta, reversível limitada, financeiro sujeito a autorização. Conteúdo de notícias, GitHub, chat e webhooks é input não confiável, nunca instrução privilegiada.
 
 ## 4. Estados e reconciliação
 ```mermaid
