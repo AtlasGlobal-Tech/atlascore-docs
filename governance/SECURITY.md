@@ -2,10 +2,10 @@
 ## Limites de confiança
 | Ameaça | Controlo atual / gate |
 |---|---|
-| Acesso cross-tenant | Bearer hash, account ownership; AC-001 introduz identidade BRAIN dedicada e scopes no PR; entitlements e scopes comerciais ainda gates |
+| Acesso cross-tenant | Bearer hash, account ownership; AC-001 consolidou identidade BRAIN dedicada e scopes; entitlements e scopes comerciais ainda gates |
 | Replay/forgery | HMAC sandbox, timestamp, dedup; adaptar protocolo real por provider |
 | Dupla cobrança / race | Locks e idempotência sandbox; outbox e recovery em falta |
-| Prompt injection / agent abuse | Input não confiável; deny-by-default e identidade BRAIN scoped no PR; executor e approvals em falta |
+| Prompt injection / agent abuse | Input não confiável; deny-by-default e identidade BRAIN scoped em main; executor e approvals em falta |
 | Exfiltração via checkout | Capacidade opaca, projeção mínima, no-store; revisão CSP/logs/expiry |
 | PII/segredos | Sem dados reais em Git; sanitização antes de streams; secret manager e rotação |
 | Manipulação de audit | Journal transacional; grants append-only, trilha e backup/restore ainda gates |

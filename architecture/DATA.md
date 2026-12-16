@@ -17,7 +17,7 @@ erDiagram
   TENANTS ||--o{ AGENT_POLICIES : scopes
   TENANTS ||--o{ AGENT_ACTION_LOGS : audits
 ```
-As estruturas data_streams, brain_memory_nodes e agent_policies foram introduzidas na migration 002. A migration 003 do PR AC-001 adiciona brain_service_identities e proveniência de memória. agent_action_logs existe já no schema base. Consultar STATUS para saber se o PR foi consolidado.
+As estruturas data_streams, brain_memory_nodes e agent_policies foram introduzidas na migration 002. A migration 003 consolidada em main por AC-001 adiciona brain_service_identities e proveniência de memória. agent_action_logs existe já no schema base. Consultar STATUS e o schema executável para a revisão e evidências.
 
 | Entidade | Regra |
 |---|---|

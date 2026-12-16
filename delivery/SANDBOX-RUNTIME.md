@@ -1,5 +1,5 @@
 # AC-003 — Plano de runtime sandbox isolado
-Estado: desenho de implementação, dependente de AC-001. Não é inventário da VPS nem configuração aplicada.
+Estado: desenho de implementação, AC-001 concluída; execução pendente. Não é inventário da VPS nem configuração aplicada.
 
 ```mermaid
 flowchart LR
