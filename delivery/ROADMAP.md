@@ -5,7 +5,7 @@ Sem datas de lançamento fictícias. Ordem proposta por dependências; os dois p
 | AC-000 | Baseline documental v1.0 | ratificação | manifesto, decisões, diagramas, schemas, índice |
 | AC-001 | Revisar BRAIN PR #1 | AC-000 | provenance de verified, divergência dedup, scopes, CI, review e merge controlado |
 | AC-002 | Validar landing/domínio | independente | desktop/mobile, conteúdo fiel, DNS/TLS e health |
-| AC-003 | Infra sandbox isolada | AC-001 | Docker, DB migrations 001/002, TLS, secrets, backup/restore, readiness |
+| AC-003 | Infra sandbox isolada | AC-001 | Docker, DB migrations 001–003, TLS, secrets, backup/restore, readiness |
 | AC-004 | Console DEMO privado | AC-000 | dados sintéticos, páginas, RBAC design, sem DB/bearer no browser |
 | AC-005 | Contratos clientes | AC-000 | registry, tenant/merchant/application/brand, token scopes e testes |
 | AC-006 | PagarPix sandbox E2E | AC-003/005 | cobrança, checkout, webhook, journal, replay e dois tenants |

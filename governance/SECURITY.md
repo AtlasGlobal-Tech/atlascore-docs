@@ -2,10 +2,10 @@
 ## Limites de confiança
 | Ameaça | Controlo atual / gate |
 |---|---|
-| Acesso cross-tenant | Bearer hash, account ownership; testes negativos e scopes necessários |
+| Acesso cross-tenant | Bearer hash, account ownership; AC-001 introduz identidade BRAIN dedicada e scopes no PR; entitlements e scopes comerciais ainda gates |
 | Replay/forgery | HMAC sandbox, timestamp, dedup; adaptar protocolo real por provider |
 | Dupla cobrança / race | Locks e idempotência sandbox; outbox e recovery em falta |
-| Prompt injection / agent abuse | Input não confiável; deny-by-default no PR; executor e approvals em falta |
+| Prompt injection / agent abuse | Input não confiável; deny-by-default e identidade BRAIN scoped no PR; executor e approvals em falta |
 | Exfiltração via checkout | Capacidade opaca, projeção mínima, no-store; revisão CSP/logs/expiry |
 | PII/segredos | Sem dados reais em Git; sanitização antes de streams; secret manager e rotação |
 | Manipulação de audit | Journal transacional; grants append-only, trilha e backup/restore ainda gates |
@@ -20,3 +20,6 @@ AtlasCore fornece tecnologia; atividades reais, fluxos, controlo de fundos, titu
 
 ## Evidência mínima de release
 Revision SHA, suite CI, resultados reproduzíveis, threat review, responsável, autorização de ambiente, migração/rollback, teste de restore, verificação de limites e registo de incidentes. Aprovar arquitetura não equivale a autorização live. Guard production permanece até conclusão de gates.
+
+## AC-001 — identidade de serviço e memória
+Credenciais de pagamento e BRAIN ficam separadas: a chave de ingresso interno por si só não autoriza, e a identidade BRAIN deriva o tenant da sua chave própria. A atribuição de verificação a um curador e uma referência de evidência não constitui prova independente da evidência. A gestão de revisão, rotação, isolamento de runtime, grants, origem específica de stream e aprovação humana persistente continuam requisitos. Não habilitar executor financeiro.

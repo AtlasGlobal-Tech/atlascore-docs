@@ -15,6 +15,7 @@ AtlasCore é uma infraestrutura tecnológica privada AI-Native para orquestraç�
 | [Contratos](contracts/README.md) | API atual, contratos propostos e schemas |
 | [Segurança e governança](governance/SECURITY.md) | Ameaças, controlos, segregação e auditoria |
 | [Pilotos e clientes](delivery/CLIENTS.md) | DePix.Center, PagarPix.org e consumidores externos |
+| [Runtime sandbox](delivery/SANDBOX-RUNTIME.md) | Plano AC-003 de isolamento, deployment e aceitação |
 | [Roadmap e gates](delivery/ROADMAP.md) | Missões, dependências, evidências e critérios |
 | [Quadro de missões](delivery/MISSIONS.md) | Issues de execução e estado inicial |
 | [Estado verificado](delivery/STATUS.md) | Código, CI, limites e lacunas |
