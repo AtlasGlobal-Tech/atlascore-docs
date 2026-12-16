@@ -11,3 +11,5 @@ Webhooks sandbox: HMAC-SHA256 sobre timestamp + ponto + bytes brutos, tolerânci
 Todos são JSON Schema draft 2020-12, **propostos**, não contratos aceites pelo runtime atual. Validar fixtures em implementação e incluir versionamento/compatibilidade. Nenhuma credencial ou documento real em exemplos.
 ## Regras
 API versionada, erros sem PII, idempotência scoped, correlationId, TLS, no-store para checkout, scopes de serviço, limites por tenant. Eventos e webhooks de entrega a clientes requerem autenticação, retry e validação contratual. Nunca expor internal key a browser. O core não conhece regras comerciais de cada marca; configuração de entitlement é privada.
+
+- [Provider/connector onboarding](PROVIDER-ONBOARDING.md): política de admissão e primeiros contratos públicos a homologar. PR [AC-005 #6](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/6) contém seleção sandbox pura, sem endpoint novo.
