@@ -22,7 +22,7 @@ AC-007/009–013 remain future work packages pending prerequisites; no work or r
 No product code or deployment in GenesisAlpha was changed by these issue creations.
 
 ### Execução 16 dezembro — próximos incrementos
-- AC-003: [PR #5](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/5), branch `ac-003/runtime-sandbox`. Overlay runtime e CI; deployment VPS/TLS e aceitação ainda pendentes.
-- AC-005: [PR #6](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/6), branch `ac-005/route-contract`. Biblioteca de elegibilidade sandbox; 11 testes locais passaram; CI e persistência/integração ainda pendentes.
-- AC-007: preparar contratos PixGo/FlipDePix, sem ativar contas ou rotas; dependência AC-006 e gates de settlement/identidade.
+- AC-003: [PR #5](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/5), branch `ac-003/runtime-sandbox`. Merged e CI runtime + canónico aprovados; deployment VPS/TLS e aceitação ainda pendentes.
+- AC-005: [PR #6](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/6), branch `ac-005/route-contract`. Merged; 11 testes locais e CI aprovados; persistência/integração ainda pendentes.
+- AC-007: FlipDePix prioritário para homologação, PixGo em paralelo; preparar contratos, sem ativar contas ou rotas; dependência AC-006 e gates de settlement/identidade.
 - AC-008: Liquid testnet e carteira externa como primeiro percurso de prova; não depender de UI AtlasWallet completa.
