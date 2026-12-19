@@ -18,3 +18,6 @@ Sem datas de lançamento fictícias. Ordem proposta por dependências; os dois p
 | AC-013 | Expansão de clientes e assets | gates próprios | integração contratual sem presumir migração |
 
 Produção não é desbloqueada pelo roadmap. Rever [gates reais](https://github.com/AtlasGlobal-Tech/atlascore-engine/blob/main/docs/RELEASE_GATES.md). Critérios incluem provider contract, outbox/recovery, least privilege, settlement, quotas, incident response, restore, policy executor review e autorização. Cada missão é uma issue com owner explícito, paths, branch, dependency, evidência e estado; um escritor por componente.
+
+## Phase II
+Consultar [roadmap complementar](PHASE-II.md). A sequência atual privilegia consolidação Engine, adapters e routing, em paralelo com identidade, Console e Wallet/Liquid. Gates de produção anteriores permanecem obrigatórios.
