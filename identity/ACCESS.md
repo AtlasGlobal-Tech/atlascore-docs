@@ -1,0 +1,5 @@
+# Identity and access — target
+Central identity authority for private control plane; implementation choice (Supabase Auth or dedicated IdP) remains pending. Institutional site is not an authentication authority. Products retain isolated databases, memberships and application-specific roles; shared identity does not imply shared access.
+Use OIDC-compatible flows, audience-bound short-lived tokens, server-side membership checks, MFA for privileged operators, revocation and audit. Separate human, merchant, service and agent identities. Engine derives tenant from authenticated scope, not request fields. BFF holds service credentials server-side; no provider secrets in browser.
+Roles proposed: viewer, operator, policy editor, approver, security admin; separation of duties for critical changes. Agents read/propose only unless explicitly scoped executor exists. No autonomous financial execution.
+Acceptance: cross-tenant denial, wrong audience, revoked identity, expired token, privilege escalation, approval separation and audit.
