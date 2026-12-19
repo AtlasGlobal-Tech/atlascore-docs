@@ -39,3 +39,6 @@ AtlasCore é uma infraestrutura tecnológica privada AI-Native para orquestraç�
 
 ## Estado
 Fundação sandbox, sem serviço financeiro live. A arquitetura alvo inclui funcionalidades ainda não entregues. Aprovação arquitetural não autoriza produção, assinatura, movimentação de ativos, despesa ou migração de clientes.
+
+## Phase II — fonte oficial de verdade
+A direção ratificada e o índice de integração estão em [PHASE-II.md](PHASE-II.md). Consultar [roadmap Phase II](delivery/PHASE-II.md), [Routing](providers/ROUTING.md), [Routing Studio](command-center/ROUTING-STUDIO.md), [Identity](identity/ACCESS.md) e [Blockchain](architecture/BLOCKCHAIN-PHASE-II.md). A baseline anterior permanece como histórico.
