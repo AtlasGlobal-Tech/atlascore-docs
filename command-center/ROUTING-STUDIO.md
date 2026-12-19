@@ -1,0 +1,6 @@
+# Routing Studio — private control plane
+Target specification; initial UI uses synthetic fixtures or authenticated read-only data.
+Views: overview, provider registry, accounts (secret references only), capabilities, health, capacity, policy editor, simulation, approvals, settlement, reconciliation, audit and emergency suspension.
+Policy editor supports product, tenant, segment, route, operation, amount, volume, weight, priority, cost and settlement criteria. Preview effective policy and conflicts; simulation reports allocation, rejected operations, capacity and reasons using sanitized fixtures. Draft -> validated -> approved -> active -> retired. Approval binds exact version digest; rollback creates an audited version. No browser secrets or direct DB access.
+BFF authenticates operators; server enforces scopes, tenant boundaries, MFA for privileged actions, optimistic concurrency and audit. Read-only first; writes disabled until authorization and approval gates pass. Emergency disable stops new attempts, never erases or abandons existing reconciliation.
+Acceptance: keyboard/mobile accessibility, loading/error/empty states, clear DEMO label, no secret leakage, scope denial, stale version rejection, approval and rollback tests.
