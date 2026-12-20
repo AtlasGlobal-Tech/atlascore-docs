@@ -39,3 +39,10 @@ AtlasCore-db dedicada provisionada pelo proprietário, duas migrações aplicada
 
 ### 20 dezembro — canais de acesso e contacto
 SMTP Resend guardado; convite por código e login OTP existentes (sem signup) publicados e verificados em três domínios, assim como WhatsApp BR/PT em /acesso/. Três deploys READY; entrega de email real, utilizador autenticado, CRM e operação financeira permanecem por homologar. [Evidência](MVP-ONBOARDING.md).
+
+### 20 dezembro — Engine AC-003 / AC-OPS-004 (estado observado)
+O [PR #11 do Engine](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/11) foi integrado em `main` no merge `2e5caaad64ed0497da73e03717b4c3df0d4a6d6d`. O incremento alinha runner, grants e smoke check com migrations 001–010. Os seis checks finais passaram: `verify`, `isolated-runtime` e `docker-build` em ambos os workflows. Isto prova código e CI, não o deploy da revisão atual.
+
+O [PR #12](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/12), head `1421b7b42d3e4f4b028806a30529dec0693f346e`, propõe tornar o Compose do piloto compilável/configurável e fornecer `DATABASE_URL_BOOTSTRAP` apenas ao migrator, além de exigir `INTERNAL_API_KEY` no Engine. Os seis checks passaram; o PR continua aberto, sem revisão registada, à espera de decisão humana. Não está integrado nem implantado.
+
+A correspondência entre `main` atual e o runtime da VPS, TLS/ingress da revisão atual e rollout do PR #12 não foram verificados nesta atualização. Nenhuma alteração à VPS/DB, chamada a provider, operação financeira live ou movimentação de fundos foi feita. AC-003 permanece aberta até revisão e gates operacionais próprios.

@@ -1,4 +1,8 @@
 # Changelog
+## 1.0.2 — 2026-12-20
+- AC-003/AC-OPS-004: estado do Engine atualizado com merge e CI do PR #11; PR #12 registado como CI verde, aberto e ainda não implantado.
+- Separadas evidências de código/CI das de VPS, TLS e rollout; sem alegar autorização financeira ou operação live.
+
 ## 1.0.1 — 2026-12-16
 - AC-001: BRAIN consolidado em main; migration 003, credenciais de serviço separadas de pagamentos, proveniência de curador e conflitos de stream; CI PostgreSQL aprovada.
 - AC-003: plano de runtime e aceitação publicado; nenhum deploy executado.

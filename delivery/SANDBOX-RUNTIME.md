@@ -1,5 +1,5 @@
 # AC-003 — Plano de runtime sandbox isolado
-Estado: desenho de implementação, AC-001 concluída; execução pendente. Não é inventário da VPS nem configuração aplicada.
+Estado (20 dezembro 2026): o incremento de Engine AC-003 foi integrado em `main` pelo [PR #11](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/11); os checks de CI passaram para migrations 001–010. Isto é evidência de implementação/teste, não de deploy da revisão atual. O [PR #12](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/12) tem CI verde mas continua aberto à espera de revisão humana; o seu Compose de piloto ainda não está integrado. Esta página continua a descrever o alvo e os gates, não o estado exato da VPS, TLS ou ingress. Ver [estado de evidências](STATUS.md).
 
 ```mermaid
 flowchart LR
