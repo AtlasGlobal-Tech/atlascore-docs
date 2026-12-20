@@ -45,3 +45,6 @@ A direção ratificada e o índice de integração estão em [PHASE-II.md](PHASE
 
 ## Release pública de apresentação — Experience V1.0
 Consultar [AtlasCore Experience V1.0](delivery/EXPERIENCE-V1.md) para evidências, domínios, commits e limites de DePiX.Center, AtlasWallet e PagarPix.
+
+## Brand & Communications
+Consultar [governança de marca e versões oficiais](governance/BRAND.md). A baseline criativa V0.1 dos três produtos está aprovada; os originais e os ativos de marca ficam exclusivamente no repositório privado [atlascore-communications](https://github.com/AtlasGlobal-Tech/atlascore-communications). As animações em desenvolvimento são uma frente separada. A implementação pública continua identificada em [Experience V1.0](delivery/EXPERIENCE-V1.md).

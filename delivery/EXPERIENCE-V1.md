@@ -24,3 +24,6 @@ DePiX: turquesa/titânio, conversor em vidro escuro. AtlasWallet: azul/ciano, ca
 - Rollback: utilizar a versão de produção anterior no projeto Vercel ou reverter o commit de apresentação; não executar alterações de banco, engine ou providers.
 
 Esta entrega não muda os gates financeiros ou a classificação de segurança dos produtos.
+
+## Referência de marca V0.1 (2026-12-20)
+A direção ratificou as maquetes e emblemas como baseline criativa V0.1. Os sete originais estão arquivados, sem alteração, no [pacote privado e versionado](https://github.com/AtlasGlobal-Tech/atlascore-communications/tree/5920278a58e8078da72548cb3449cdb32be6b7d4/brand/products/v0.1); os SVG/WebP efetivamente publicados também estão arquivados no mesmo pacote, com referência aos commits acima. Consultar [governança de marca](../governance/BRAND.md). Motion em desenvolvimento pelo DOT é uma evolução separada, sem alteração desta publicação.
