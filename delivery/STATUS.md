@@ -33,3 +33,6 @@ Missão A reportada completa: build sem erros; 32 testes (31 pass, 1 skip); migr
 
 ### 20 dezembro — onboarding MVP (verificado)
 [Release de onboarding](MVP-ONBOARDING.md): pacote transversal incorporado na Console e três integrações em main, sete checks verdes e páginas de acesso publicadas e verificadas nos domínios oficiais. Identidade e CRM sem configuração ativa; dados não recolhidos. Não representa homologação financeira nem acesso real ao dashboard. Relatórios Hermes anteriores devem ser reconciliados com revisão implantada e evidências da respetiva missão, separadamente.
+
+### 20 dezembro — Atlas ID (infraestrutura e frontend verificados)
+AtlasCore-db dedicada provisionada pelo proprietário, duas migrações aplicadas, RLS validada por teste transacional e advisors sem findings; BFFs dos três produtos em produção reportam configured:true,signup:false,financialEnabled:false. Login UI disponível; nenhuma conta real, signup público, CRM ou autorização financeira homologados. Ver [evidência e gates](MVP-ONBOARDING.md).
