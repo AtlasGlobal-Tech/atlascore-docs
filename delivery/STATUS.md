@@ -36,3 +36,6 @@ Missão A reportada completa: build sem erros; 32 testes (31 pass, 1 skip); migr
 
 ### 20 dezembro — Atlas ID (infraestrutura e frontend verificados)
 AtlasCore-db dedicada provisionada pelo proprietário, duas migrações aplicadas, RLS validada por teste transacional e advisors sem findings; BFFs dos três produtos em produção reportam configured:true,signup:false,financialEnabled:false. Login UI disponível; nenhuma conta real, signup público, CRM ou autorização financeira homologados. Ver [evidência e gates](MVP-ONBOARDING.md).
+
+### 20 dezembro — canais de acesso e contacto
+SMTP Resend guardado; convite por código e login OTP existentes (sem signup) publicados e verificados em três domínios, assim como WhatsApp BR/PT em /acesso/. Três deploys READY; entrega de email real, utilizador autenticado, CRM e operação financeira permanecem por homologar. [Evidência](MVP-ONBOARDING.md).
