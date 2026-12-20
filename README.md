@@ -48,3 +48,6 @@ Consultar [AtlasCore Experience V1.0](delivery/EXPERIENCE-V1.md) para evidência
 
 ## Brand & Communications
 Consultar [governança de marca e versões oficiais](governance/BRAND.md). A baseline criativa V0.1 dos três produtos está aprovada; os originais e os ativos de marca ficam exclusivamente no repositório privado [atlascore-communications](https://github.com/AtlasGlobal-Tech/atlascore-communications). As animações em desenvolvimento são uma frente separada. A implementação pública continua identificada em [Experience V1.0](delivery/EXPERIENCE-V1.md).
+
+## MVP operacional — acesso e captação
+Consultar [Release de onboarding](delivery/MVP-ONBOARDING.md): produção web verificada nos três produtos, serviços de identidade e CRM ainda fechados por configuração; ativação financeira independente.
