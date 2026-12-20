@@ -42,3 +42,6 @@ Fundação sandbox, sem serviço financeiro live. A arquitetura alvo inclui func
 
 ## Phase II — fonte oficial de verdade
 A direção ratificada e o índice de integração estão em [PHASE-II.md](PHASE-II.md). Consultar [roadmap Phase II](delivery/PHASE-II.md), [Routing](providers/ROUTING.md), [Routing Studio](command-center/ROUTING-STUDIO.md), [Identity](identity/ACCESS.md) e [Blockchain](architecture/BLOCKCHAIN-PHASE-II.md). A baseline anterior permanece como histórico.
+
+## Release pública de apresentação — Experience V1.0
+Consultar [AtlasCore Experience V1.0](delivery/EXPERIENCE-V1.md) para evidências, domínios, commits e limites de DePiX.Center, AtlasWallet e PagarPix.
