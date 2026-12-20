@@ -6,3 +6,6 @@ Acceptance: cross-tenant denial, wrong audience, revoked identity, expired token
 
 ## MVP candidate (20 December)
 [Onboarding release](../delivery/MVP-ONBOARDING.md) adds a candidate server-side Supabase Auth adapter and product access requests; deployment exists but is disabled pending a dedicated identity project, SMTP, authorization and migration. The target OIDC/SSO, privileged MFA and complete lifecycle remain future gates. Do not equate MVP session with Engine access or central authorization.
+
+## 20 December — MVP decision and deployment
+Supabase Auth in the dedicated AtlasCore organization is the approved MVP identity authority; production BFFs are configured, signup disabled at BFF, real authentication pending email/config and a provisioned user. Shared non-financial app data can use logically segregated schemas while existing product DBs remain isolated. The first access request table is not an entitlement. See [onboarding evidence](../delivery/MVP-ONBOARDING.md).
