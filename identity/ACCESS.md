@@ -12,3 +12,6 @@ Supabase Auth in the dedicated AtlasCore organization is the approved MVP identi
 
 ## 20 December — Email OTP and invitation
 Resend SMTP saved in dedicated Auth; native and BFF public signup remain off. Invite-only email codes, existing-account OTP and password login share the same verified identity; no automatically created user, no shared session cookie across domains and no automatic product membership. First real invitation and delivery/login verification are pending. [Evidence](../delivery/MVP-ONBOARDING.md).
+
+## 20 December — First real invitation
+Owner-authorized institutional user invited successfully; Auth record shows invited, not confirmed, not signed in, normal authenticated role. Mailbox delivery/first login remain pending. Branded PNG invite and OTP templates now saved in Supabase, with token placeholder and accessible text fallback; no public signup or financial access enabled. [Evidence](../delivery/MVP-ONBOARDING.md).

@@ -39,3 +39,6 @@ AtlasCore-db dedicada provisionada pelo proprietário, duas migrações aplicada
 
 ### 20 dezembro — canais de acesso e contacto
 SMTP Resend guardado; convite por código e login OTP existentes (sem signup) publicados e verificados em três domínios, assim como WhatsApp BR/PT em /acesso/. Três deploys READY; entrega de email real, utilizador autenticado, CRM e operação financeira permanecem por homologar. [Evidência](MVP-ONBOARDING.md).
+
+### 20 dezembro — Atlas ID: convite e email visual
+Primeiro convite institucional enviado com confirmação Supabase; utilizador normal provisionado, ainda sem email confirmado ou login. Templates visuais Convite/OTP guardados, três ativos PNG/GIF publicados e verificados, welcome preparado (não enviado). Entrega real/login e CRM permanecem gates. [Evidência](MVP-ONBOARDING.md).
