@@ -26,5 +26,8 @@ A documentação transversal, decisões de projeto e índice de versões oficiai
 ## Motion e evolução
 DOT desenvolve atualmente as animações; o [handoff privado](https://github.com/AtlasGlobal-Tech/atlascore-communications/blob/main/brand/motion/README.md) orienta as entregas. As animações candidatas não constituem substituição do master nem autorização de deploy. Após aprovação, registar nova versão com commit fixo neste documento antes de distribuir aos produtos; os agentes consultam a decisão aqui e os artefactos na origem. Manter a integração de produtos, Atlas ID, Command Center e CRM em paralelo; alterações de brand não bloqueiam operação.
 
+### Motion v0.1.0-rc.3 · aprovado em 20/12/2026
+A direção aprovou as três animações e autorizou publicação nos heroes de AtlasWallet.org, DePiX.Center e PagarPix.org. Escopo: tubos em vídeo local, partículas com reintegração e poster V0.1 para movimento reduzido. Não inclui autenticação, app ou pagamentos. A baseline V0.1 permanece inalterada. [Release imutável no Brand Hub](https://github.com/AtlasGlobal-Tech/atlascore-communications/tree/941e7788533b0a60456bf295f854acb0dfa61163/brand/motion/releases/v0.1.0-rc.3). A publicação e os checks de produção são confirmados nos respetivos projetos, não pela aprovação visual.
+
 ## Classificação e publicação
 Este índice é público e sanitizado; os assets de trabalho, propostas comerciais, materiais não aprovados, dados de clientes e credenciais não pertencem ao repositório público. Um portal externo de brand/media futuro pode publicar somente uma seleção aprovada a partir do repositório de comunicação. Não confundir distribuição pública com acesso ao repositório privado.
