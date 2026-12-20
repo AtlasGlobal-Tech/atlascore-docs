@@ -30,3 +30,6 @@ O runtime do Engine está instalado e validado no volume dedicado da VPS partilh
 
 ### 19 dezembro — handover Hermes (reportado, não revalidado independentemente)
 Missão A reportada completa: build sem erros; 32 testes (31 pass, 1 skip); migrations 001–004 em PGlite; isolamento, idempotência, ledger, histórico e auth testados. [PR #10](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/10), revisão reportada cb19487, seis checks verdes. Runtime piloto reportado saudável; correspondência exata entre revisão implantada e PR, TLS externo e evidência de liquidação real ainda por verificar. Missão B iniciada segundo operador. Nenhuma homologação live inferida. Detalhes de providers e runtime permanecem privados.
+
+### 20 dezembro — onboarding MVP (verificado)
+[Release de onboarding](MVP-ONBOARDING.md): pacote transversal incorporado na Console e três integrações em main, sete checks verdes e páginas de acesso publicadas e verificadas nos domínios oficiais. Identidade e CRM sem configuração ativa; dados não recolhidos. Não representa homologação financeira nem acesso real ao dashboard. Relatórios Hermes anteriores devem ser reconciliados com revisão implantada e evidências da respetiva missão, separadamente.
