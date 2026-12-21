@@ -1,5 +1,5 @@
 # AC-003 — Plano de runtime sandbox isolado
-Estado: desenho de implementação, AC-001 concluída; execução pendente. Não é inventário da VPS nem configuração aplicada.
+Estado (20 dezembro 2026): [PR #11](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/11) e [PR #12](https://github.com/AtlasGlobal-Tech/atlascore-engine/pull/12) integrados em main; seis checks de CI aprovados em cada PR. `/health` e `/readyz` externos responderam; rollout da revisão atual ainda por confirmar. A página descreve o alvo e gates, não um inventário aplicado. Ver [evidência atual](STATUS.md).
 
 ```mermaid
 flowchart LR
