@@ -9,5 +9,8 @@ Direction approved; mission labels below are coordination aliases, not replaceme
 | Wallet/Liquid observer | Hermes | testnet evidence, confidentiality, reorg and reconciliation |
 | Direct partner/rail evaluation | Hermes + coordination | official contracts, eligibility and diligence |
 | Workforce deployment | Hermes | private pack, scoped tools, tests, handover |
-| Product integration | subsequent | authenticated sandbox E2E per product |
+| Product integration — AtlasWallet + PagarPiX + DePiX (P0, parallel) | Hermes (Engine/wallet/runtime) + coordination (cross-product UX/contracts) | authenticated sandbox E2E per product plus cross-product wallet reference/observation; coordinated launch gate |
 No production release until responsible human approval, provider authorization, TLS, backups, security, settlement and rollback evidence. Keep private implementation details in private repos. Report VERIFIED / IMPLEMENTED_NOT_VERIFIED / IN_PROGRESS / BLOCKED / READY_FOR_HUMAN / NOT_STARTED. One writer per path.
+
+## 21 dezembro — bloco de lançamento P0 ratificado
+O proprietário determinou desenvolvimento simultâneo dos três produtos e lançamento conjunto. AtlasWallet é produto autónomo e componente de suporte de carteira/destino/observação para PagarPiX e DePiX, sem alteração da fronteira watch-only/assinatura externa. Ordem técnica de adapter não é prioridade comercial. Ver [direção e critérios comuns](../architecture/PRODUCT-APP-V2.md). As frentes são simultâneas, não uma fila após Engine; contrato/fixtures permitem trabalho paralelo mesmo quando runtime está bloqueado. Nenhum lançamento isolado por prioridade; manter flags financeiras desativadas até autorização específica e gates individuais + transversais.
