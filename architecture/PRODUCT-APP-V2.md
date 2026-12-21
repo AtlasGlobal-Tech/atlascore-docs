@@ -2,6 +2,19 @@
 
 Data: 21 dezembro 2026. Direção de produto solicitada pelo proprietário. Complementa AC-D03/D04/D05/D06/D07/D08/D09/D10, sem as substituir. Não ratifica operação financeira, custódia, prestador externo, orçamento, API pública ou autorização de execução.
 
+## Direção ratificada — lançamento conjunto dos três produtos
+
+Em 21 dezembro 2026 o proprietário corrigiu a prioridade: **AtlasWallet, PagarPiX e DePiX formam um único bloco P0**, desenvolvido e homologado em paralelo, com lançamento coordenado. Nenhum é produto comercial prioritário isolado. A AtlasWallet é um produto autónomo e uma infraestrutura de suporte para os outros dois quando o fluxo autorizado exigir carteira, destino verificado ou telemetria. Não há exigência de custódia, nem obrigação de usar apenas AtlasWallet: manter compatibilidade com carteira externa autorizada. A prioridade técnica de uma dependência ou adapter não define ordem comercial. Esta direção não altera AC-D01–D10, não encerra D11–D16, não autoriza movimento de ativos ou operação live.
+
+| Frente P0 | Entrega alvo | Evidência necessária |
+|---|---|---|
+| AtlasWallet | App/PWA, registo e observação watch-only, referência de carteira/destino verificado, preparação de assinatura externa, rede Liquid de teste | Core e adapter isolados; validação rede/asset/destino, isolamento, consentimento, reorg, rejeição de replay e fluxo externo de assinatura; sem seeds/chaves de clientes no servidor |
+| PagarPiX | App/PWA, recebimento/cobrança, checkout multimarcas, links, contrato API merchant, envio/payout elegível | BFF autenticado, checkout sintético sem fundos reais, estados de Engine, idempotência, expiração, webhook e reconciliação; referência de carteira autorizada quando aplicável |
+| DePiX | App/PWA, conversões Pix↔DePiX, cotação/expiração, destino autorizado e histórico | BFF autenticado, lifecycle sintético de entrada/saída, identidade de asset/rede, estado e reconciliação; referência de carteira autorizada quando aplicável |
+| Base transversal | Atlas ID, Engine, routing, Console, ledger, políticas, componentes PWA, design e concierge | Sessões e autorização por produto/tenant testadas de forma independente; lifecycle cross-product isolado, evidências rastreáveis; limites e rollback |
+
+**Gate comum:** as três aplicações passam aceitação desktop/mobile/PWA, sessões positivas e negativas, contratos e isolamento, jornadas sintéticas individuais e integração transversal com a AtlasWallet. Preparar releases com commit/digest, CI, runtime, flags, dependências, backup/restauro e rollback identificados por origem. Publicar as versões alvo na mesma janela coordenada, uma vez aceitas as três; um produto pronto não encerra o bloco. Publicação web não implica ativação de capacidades financeiras: estas continuam dependentes de gates operacionais, segurança, autorização de providers e aprovação humana explícita. Em caso de falha, registar blocker por produto, impacto transversal e rollback, sem avançar isoladamente por princípio.
+
 ## Experiência de aplicação
 
 - Uma aplicação responsiva por origem: PagarPix.org, DePiX.Center, AtlasWallet.org. Consistência visual e navegação desktop/móvel; identidade de cada marca preservada. Entrada pelo Atlas ID; sessão verificada no servidor e autorizações separadas por produto.
@@ -23,7 +36,7 @@ Data: 21 dezembro 2026. Direção de produto solicitada pelo proprietário. Comp
 
 A criação de cobrança não concede direito a transferir ou custodiar recursos. No Engine, marca PagarPix identifica apresentação; tenant e provider são determinados por identidade e routing, nunca por campos arbitrários do cliente. O checkout multimarcas apresenta somente métodos habilitados na sessão, logotipo do merchant validado (sem HTML arbitrário), prazo, valor e estado. XPAY checkout permanece separado.
 
-## DePiX / AtlasWallet
+## DePiX e AtlasWallet: frentes P0
 
 DePiX: converter Pix ↔ DePiX, critérios de cotação/expiração e destino, carteira/ativos, estado e extrato. A experiência presente simula localmente; não emite cotação ou converte ativos. AtlasWallet: watch-only, redes/ativos, receber com endereço verificado e assinatura externa para enviar; experiência não recolhe seeds/chaves ou conecta carteira real. Manter core privado e separado.
 
@@ -47,10 +60,10 @@ Reutilizar atendimento BR/PT já publicado por cada produto como handoff manual,
 ### Incrementos
 
 1. V2 visual/PWA e assistente de navegação determinístico; teste de desktop/móvel, instalação, app offline, identidade aprovada versus acesso anónimo, logout e exclusão de caches.
-2. P0C: merchant sintético e cliente BFF isolado → Engine → Checkout Multi-Brand → evento assinado → estado no dashboard; testes contra ambiente descartável sem providers reais. Configuração e deploy sandbox explicitamente escopados.
+2. P0C em paralelo: PagarPiX (merchant sintético, BFF → Engine → Checkout Multi-Brand → evento assinado → dashboard); DePiX (BFF → cotação/ordem sintética → destino autorizado → evento e reconciliação); AtlasWallet (registry/observer isolados → referência de carteira validada → estado de observação e preparação de assinatura externa). Exercitar integração transversal de destino/telemetria de carteira, sem supor custódia ou saldo. Testes isolados sem providers/fundos reais; configuração e deploy sandbox escopados.
 3. Links e API merchant: armazenamento próprio, isolamento, idempotência, expiração/revogação, webhook assinado e auditoria. Definir contrato e repo privado de implementação antes de ativar.
 4. Concierge conectado: ferramentas read-only e guias, primeiro ambiente isolado; avaliação de prompt injection, PII, fail-closed, testes de política/instrumentação. Depois rascunhos e handoff. WhatsApp automação após canal verificado, consentimento e autorização operacional específica.
-5. Só depois: avaliação de produção e release rastreável. Não ativar flags financeiras ou criar provider/credencial automaticamente.
+5. Gate conjunto: preparar os três releases em paralelo e avaliar evidências individuais e transversais. Uma única janela de lançamento das versões aceitas; não promover um produto isolado como prioridade. Não ativar flags financeiras ou criar provider/credencial automaticamente.
 
 ## Evidência e limites
 
