@@ -29,3 +29,6 @@ flowchart LR
 6. Report benchmark, test vectors, restore, dependency licenses, API contract and reproducible CI. No production wallet claim until gates pass.
 
 Liquid network fees use L-BTC; user experience must handle fee asset availability. The registry does not hold funds, and operating a node is not owning the network or fiat conversion. Future corporate treasury signing and custody require separate isolated signer/security and legal approval. Never share client seeds with providers, agents or servers.
+
+## Complemento do proprietário — 21 dezembro 2026
+AtlasWallet é opção nativa proposta na entrada do DePiX, com criação consentida no dispositivo/signer e referência watch-only compartilhada mediante autorização; alternativa de gestão de carteiras externas compatíveis, múltiplas referências, seleção de destino. O core privado não recebe chaves de gasto. MVP 1 Liquid com rede/asset/adapters explícitos; fase 2 multi-rede imediatamente após aceitação do MVP 1, seleção de redes condicionada a avaliação e gate de segurança. Ver [integração nativa, contrato multi-rede e critérios](PRODUCT-BLOCK-INTEGRATION.md). Não é suporte multi-rede implementado nem autorização de broadcast/custódia.
