@@ -54,3 +54,6 @@ Três branches de frontend com app shell PWA e UX por produto; testes locais de 
 
 ### 21 dezembro — correção de direção do proprietário
 Prioridade P0 é o bloco AtlasWallet, PagarPiX e DePiX; desenvolver em paralelo e lançar as versões alvo juntas. AtlasWallet é produto próprio e suporte de carteira/observação autorizado para os restantes. [Gates comuns](../architecture/PRODUCT-APP-V2.md). Não confundir login positivo PagarPiX ou sucesso da CI sintética com validação transversal. Nesta atualização apenas direção documental: nenhum novo teste, merge, deploy, configuração financeira ou provider ativo.
+
+### 21 dezembro — complemento de direção do bloco P0
+[Especificação integrada](../architecture/PRODUCT-BLOCK-INTEGRATION.md): Atlas ID com acesso base geral e SSO alvo; carteira integrada nativa/externa no DePiX, capacidades comuns de recebimento/cobrança e Loja/API merchant, perfis e política de preços/volumes/prazos versionada, preparação multi-rede e fase 2 após MVP 1. Direção aprovada, implementação por homologar; nenhum novo deploy, teste, migração, mudança de acesso, tarifa ou ativação financeira nesta atualização.
