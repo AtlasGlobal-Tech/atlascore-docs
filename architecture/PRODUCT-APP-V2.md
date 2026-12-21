@@ -1,0 +1,57 @@
+# ADR proposta — Product Experience V2, PWA e concierge multicanal
+
+Data: 21 dezembro 2026. Direção de produto solicitada pelo proprietário. Complementa AC-D03/D04/D05/D06/D07/D08/D09/D10, sem as substituir. Não ratifica operação financeira, custódia, prestador externo, orçamento, API pública ou autorização de execução.
+
+## Experiência de aplicação
+
+- Uma aplicação responsiva por origem: PagarPix.org, DePiX.Center, AtlasWallet.org. Consistência visual e navegação desktop/móvel; identidade de cada marca preservada. Entrada pelo Atlas ID; sessão verificada no servidor e autorizações separadas por produto.
+- PWA por origem com manifesto, ícones próprios, start_url e scope /app/. Não criar SSO por cookies entre domínios. A versão offline deve apresentar indisponibilidade, não dados financeiros, saldos, identidade ou autorizações em cache. Service worker não intercepta /api, /acesso ou login; nunca enfileira comandos financeiros offline.
+- Assets: usar originais aprovados das marcas próprias; Pix é um meio de pagamento, BRL uma moeda. Usar ficheiros originais disponibilizados pelo Banco Central, observando proporções, fundos e paridade. Não desenhar imitação de símbolo Pix nem representar instituição participante/licenciada sem comprovação. [Manual oficial da marca](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/I_manual_uso_marca_pix.pdf). Fiat: código ISO e símbolo monetário com locale; ativos digitais: marca e rede somente quando verificados. A V2 usa Pix em texto até ficheiro original aprovado.
+
+## PagarPix: mapa de produto
+
+| Área | Jornada de produto | Release atual / gate |
+|---|---|---|
+| Receber | Pedido avulso de recebimento; escolher destino autorizado no backend | rascunho local, sem QR pagável |
+| Cobrar | Cobrança com valor, referência, merchant e estado canónico | rascunho e prévia sintética; BFF integrado pendente |
+| Transferir / enviar | Envio ou payout de conta elegível; confirmar destino e autorização distinta | rascunho sem destino; não confundir com cobrança |
+| Links fixos | Template reutilizável com preço fixo ou variável previsto, visibilidade e regras; cada acesso autorizado cria uma ordem distinta | modelo fixo local gera rascunhos distintos; URL pública pendente |
+| Links temporários | Sessão limitada por validade, uso e revogação; checkout opaco | expiração local; sessão real pendente |
+| Lojas / API | Merchant autenticado; criar pedido idempotente, consultar estado, verificar webhook e reconciliar | contrato do Engine, BFF e SDK/documentação de merchant pendentes |
+| Redes sociais | Link opaco compartilhável, sem credencial ou dado pessoal no URL, destino checkout neutro | modelo local; emissão e publicação pendentes |
+| Atividade / extrato | Estados confirmados pelo Engine e conciliação; nenhum saldo inventado | histórico da sessão com rótulos explícitos de simulação |
+
+A criação de cobrança não concede direito a transferir ou custodiar recursos. No Engine, marca PagarPix identifica apresentação; tenant e provider são determinados por identidade e routing, nunca por campos arbitrários do cliente. O checkout multimarcas apresenta somente métodos habilitados na sessão, logotipo do merchant validado (sem HTML arbitrário), prazo, valor e estado. XPAY checkout permanece separado.
+
+## DePiX / AtlasWallet
+
+DePiX: converter Pix ↔ DePiX, critérios de cotação/expiração e destino, carteira/ativos, estado e extrato. A experiência presente simula localmente; não emite cotação ou converte ativos. AtlasWallet: watch-only, redes/ativos, receber com endereço verificado e assinatura externa para enviar; experiência não recolhe seeds/chaves ou conecta carteira real. Manter core privado e separado.
+
+## Concierge AI-native — arquitetura proposta
+
+Um concierge por produto com experiência comum e contexto determinístico, conectado ao serviço de agentes aprovado do AtlasCore. Não atribuir ao LLM autoridade sobre identidade, routing, saldo, liquidação, estado da cobrança ou execução. O modelo recebe resultados mínimos de ferramentas tipadas; BFF valida identidade, merchant/tenant, produto, scopes, consentimento, rate limits e audit. Inputs de chat e webhooks são não confiáveis. Nunca pedir códigos OTP, seed, senha, chaves Pix privadas ou credenciais.
+
+| Ferramenta candidata | Efeito | Controlo |
+|---|---|---|
+| product.help / navigation | orientação e links da própria aplicação | pública, sem dados da conta |
+| access.status | mostrar se acesso ao produto foi autorizado | sessão verificada no BFF |
+| charge.status / activity.list | consulta read-only de sessão/tenant | identidade merchant e scope, minimizar resposta |
+| charge.prepare / link.prepare | preparar rascunho tipado, prévia de valor/merchant/validade | sem execução; requer confirmação estruturada na aplicação |
+| support.handoff | abrir atendimento humano, transferir contexto mínimo com consentimento | usuário escolhe canal e dados |
+| payment.execute / transfer.execute / wallet.sign | **não conceder ao concierge V2** | executor independente, política e aprovação durável separada |
+
+### WhatsApp
+
+Reutilizar atendimento BR/PT já publicado por cada produto como handoff manual, sem envio automatizado. Próximo incremento: canal oficial/business verificado com consentimento e política de templates, webhook validado, replay/dedup, limites e fila de escalonamento humano. Vincular a conversa a uma identidade do produto por jornada no domínio oficial (não pedir OTP ou credenciais por chat); escopo curto, revogação e revalidação. Uma mensagem não prova autorização financeira. Mapeamento de tenant no servidor; contatos e chaves em configuração privada. Qualquer rascunho sensível depende de revisão/confirmacão autenticada na aplicação; nenhuma transação pode decorrer só de uma instrução em WhatsApp ou de texto produzido por IA.
+
+### Incrementos
+
+1. V2 visual/PWA e assistente de navegação determinístico; teste de desktop/móvel, instalação, app offline, identidade aprovada versus acesso anónimo, logout e exclusão de caches.
+2. P0C: merchant sintético e cliente BFF isolado → Engine → Checkout Multi-Brand → evento assinado → estado no dashboard; testes contra ambiente descartável sem providers reais. Configuração e deploy sandbox explicitamente escopados.
+3. Links e API merchant: armazenamento próprio, isolamento, idempotência, expiração/revogação, webhook assinado e auditoria. Definir contrato e repo privado de implementação antes de ativar.
+4. Concierge conectado: ferramentas read-only e guias, primeiro ambiente isolado; avaliação de prompt injection, PII, fail-closed, testes de política/instrumentação. Depois rascunhos e handoff. WhatsApp automação após canal verificado, consentimento e autorização operacional específica.
+5. Só depois: avaliação de produção e release rastreável. Não ativar flags financeiras ou criar provider/credencial automaticamente.
+
+## Evidência e limites
+
+A V2 é uma proposta implementada nas branches de frontend para revisão, não um serviço financeiro. Testes locais: experiência, Atlas ID/intake, centavos, links fixos/temporários, simulação explícita e limites, orientação e SW sem cache de dados privados. Previews e teste real de instalação são gates independentes; não inferir acesso cross-product nem estado financeiro. Registo de evidência operacional no repositório privado de operações. PagarPix P0B login positivo reportado pelo proprietário; ausência de acesso transversal ainda não verificada independentemente. A CI Engine sandbox validou o contrato HTTP sintético, não o BFF em execução.

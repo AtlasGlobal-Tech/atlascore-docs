@@ -51,3 +51,6 @@ Consultar [governança de marca e versões oficiais](governance/BRAND.md). A bas
 
 ## MVP operacional — acesso e captação
 Consultar [Release de onboarding](delivery/MVP-ONBOARDING.md): produção web verificada nos três produtos, serviços de identidade e CRM ainda fechados por configuração; ativação financeira independente.
+
+## Product Experience V2 (proposta)
+Consultar [PWA, produto e concierge multicanal](architecture/PRODUCT-APP-V2.md) para navegação por produto, gates operacionais, autoridade de IA e WhatsApp. A V2 não autoriza live.
