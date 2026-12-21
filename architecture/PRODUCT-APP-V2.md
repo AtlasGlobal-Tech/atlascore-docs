@@ -15,6 +15,10 @@ Em 21 dezembro 2026 o proprietário corrigiu a prioridade: **AtlasWallet, PagarP
 
 **Gate comum:** as três aplicações passam aceitação desktop/mobile/PWA, sessões positivas e negativas, contratos e isolamento, jornadas sintéticas individuais e integração transversal com a AtlasWallet. Preparar releases com commit/digest, CI, runtime, flags, dependências, backup/restauro e rollback identificados por origem. Publicar as versões alvo na mesma janela coordenada, uma vez aceitas as três; um produto pronto não encerra o bloco. Publicação web não implica ativação de capacidades financeiras: estas continuam dependentes de gates operacionais, segurança, autorização de providers e aprovação humana explícita. Em caso de falha, registar blocker por produto, impacto transversal e rollback, sem avançar isoladamente por princípio.
 
+## Complemento ratificado de integração
+
+A especificação [Bloco P0 integrado](PRODUCT-BLOCK-INTEGRATION.md) é a referência mais recente para adesão Atlas ID transversal, seletor de produto, onboarding de carteira AtlasWallet nativa/externa no DePiX, capacidades Pix/BRL e Loja/Negócio em ambos os produtos, segmentação, tarifário e fase 2 multi-rede. Esta direção complementa os mapas e gates abaixo (que descrevem também a experiência demonstrativa atual).
+
 ## Experiência de aplicação
 
 - Uma aplicação responsiva por origem: PagarPix.org, DePiX.Center, AtlasWallet.org. Consistência visual e navegação desktop/móvel; identidade de cada marca preservada. Entrada pelo Atlas ID; sessão verificada no servidor e autorizações separadas por produto.
