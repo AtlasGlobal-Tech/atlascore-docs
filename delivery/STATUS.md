@@ -51,3 +51,6 @@ Primeiro login institucional confirmado; convite específico DePiX autorizado e 
 
 ### 21 dezembro — Product Experience V2 (preview / em revisão)
 Três branches de frontend com app shell PWA e UX por produto; testes locais de experiência, onboarding e ações sintéticas aprovados. Concierge local determinístico, handoff humano pelos contactos publicados, sem modelo de IA/automação WhatsApp ou execução financeira. Sem promover produção. Ver [ADR proposta](../architecture/PRODUCT-APP-V2.md); evidências exatas e estado de deploy no registo operacional privado. P0B positivo reportado pelo proprietário; P0C BFF/checkout integrado ainda pendente.
+
+### 21 dezembro — correção de direção do proprietário
+Prioridade P0 é o bloco AtlasWallet, PagarPiX e DePiX; desenvolver em paralelo e lançar as versões alvo juntas. AtlasWallet é produto próprio e suporte de carteira/observação autorizado para os restantes. [Gates comuns](../architecture/PRODUCT-APP-V2.md). Não confundir login positivo PagarPiX ou sucesso da CI sintética com validação transversal. Nesta atualização apenas direção documental: nenhum novo teste, merge, deploy, configuração financeira ou provider ativo.
