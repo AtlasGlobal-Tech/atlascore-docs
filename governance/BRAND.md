@@ -31,3 +31,6 @@ A direção aprovou as três animações e autorizou publicação nos heroes de 
 
 ## Classificação e publicação
 Este índice é público e sanitizado; os assets de trabalho, propostas comerciais, materiais não aprovados, dados de clientes e credenciais não pertencem ao repositório público. Um portal externo de brand/media futuro pode publicar somente uma seleção aprovada a partir do repositório de comunicação. Não confundir distribuição pública com acesso ao repositório privado.
+
+## AtlasCore Email Visual System V0.1 — 20 dezembro
+[Email Visual System V0.1](https://github.com/AtlasGlobal-Tech/atlascore-communications/tree/2f957ba6c45f0ca4370ec3ac027a23077e728cb9/brand/email/v0.1) é a fonte dos templates transacionais e de boas-vindas, PNGs de email do logótipo oficial e exportação GIF da motion Studio. Assets públicos versionados em `https://www.atlascore.digital/src/assets/email/v0.1/` e confirmados por igualdade de bytes. Email de autenticação preserva texto/código independente do media, PNG estático, alt de alto contraste e sem tracking; animação opcional para comunicação não-auth, sem reprodução contínua. A primeira entrega real e compatibilidade por cliente permanecem a validar; automação de boas-vindas e marketing não ativada.

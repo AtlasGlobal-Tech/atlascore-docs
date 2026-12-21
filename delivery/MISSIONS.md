@@ -7,7 +7,7 @@ Canonical priorities and acceptance criteria: [ROADMAP.md](ROADMAP.md). No assig
 | AC-000 | Architecture baseline v1.0 | Published |
 | AC-001 | [Engine #2](https://github.com/AtlasGlobal-Tech/atlascore-engine/issues/2) | Completed — PR #1 merged; CI 49729311694 passed |
 | AC-002 | [Landing #2](https://github.com/AtlasGlobal-Tech/atlascore-landingpage/issues/2) | In progress — PR #3 merged, CI passed, Vercel READY; visual/domain and verified contact pending |
-| AC-003 | [Engine #3](https://github.com/AtlasGlobal-Tech/atlascore-engine/issues/3) | Open — PR #11 merged and CI green; PR #12 CI green, awaiting human review; current-revision rollout/TLS gates unverified |
+| AC-003 | [Engine #3](https://github.com/AtlasGlobal-Tech/atlascore-engine/issues/3) | Open — PRs #11/#12 merged and CI green; external health/readiness verified; current-revision rollout and operational gates pending |
 | AC-004 | [Console #1](https://github.com/AtlasGlobal-Tech/atlascore-console/issues/1) | Open — DEMO validation/BFF |
 | AC-005 | [Engine #4](https://github.com/AtlasGlobal-Tech/atlascore-engine/issues/4) | Open — client contract |
 | AC-006 | [Checkout #1](https://github.com/AtlasGlobal-Tech/checkout-multi-brand/issues/1) | Open — first sandbox lifecycle |
