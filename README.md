@@ -52,5 +52,5 @@ Consultar [governança de marca e versões oficiais](governance/BRAND.md). A bas
 ## MVP operacional — acesso e captação
 Consultar [Release de onboarding](delivery/MVP-ONBOARDING.md): produção web verificada nos três produtos, serviços de identidade e CRM ainda fechados por configuração; ativação financeira independente.
 
-## Product Experience V2 (proposta)
-Consultar [PWA, produto e concierge multicanal](architecture/PRODUCT-APP-V2.md) para navegação por produto, gates operacionais, autoridade de IA e WhatsApp. A V2 não autoriza live.
+## Product Experience V2 — bloco P0
+AtlasWallet, PagarPiX e DePiX desenvolvidos em paralelo e lançados de forma coordenada, conforme direção ratificada pelo proprietário em 21 dezembro 2026. AtlasWallet é também suporte de carteira para as outras aplicações, com assinatura externa e fronteiras preservadas. Consultar [PWA, produto, gates conjuntos e concierge multicanal](architecture/PRODUCT-APP-V2.md). A V2 não autoriza live.
