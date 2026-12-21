@@ -24,6 +24,7 @@ AtlasCore é uma infraestrutura tecnológica privada AI-Native para orquestraç�
 | [Runtime sandbox](delivery/SANDBOX-RUNTIME.md) | Plano AC-003 de isolamento, deployment e aceitação |
 | [Roadmap e gates](delivery/ROADMAP.md) | Missões, dependências, evidências e critérios |
 | [Quadro de missões](delivery/MISSIONS.md) | Issues de execução e estado inicial |
+| [Command Center](delivery/COMMAND-CENTER.md) | Modelo de coordenação operacional e fontes de verdade |
 | [Estado verificado](delivery/STATUS.md) | Código, CI, limites e lacunas |
 | [Protocolo de agentes](AGENTS.md) | Coordenação GPT/Gemini e engenharia |
 | [Glossário](GLOSSARY.md) | Vocabulário comum |
