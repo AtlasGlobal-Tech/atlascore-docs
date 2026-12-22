@@ -16,8 +16,8 @@
 | Produto | Repositório GitHub | Web Root | Projeto Vercel Existente (`orbia7`) | Estado Atual Confirmado | PR Aberto |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **AtlasWallet** | `GenesisAlpha/atlaswallet-frontend` | `.` | `atlaswallet-frontend` | Git ligado · preview do commit `59364edf` **BLOCKED** por colaboração/conta | `GenesisAlpha/atlaswallet-frontend#2` |
-| **DePiX.Center** | `GenesisAlpha/depix-frontend` | `apps/web` | `depix-center-sandbox` | Sem ligação Git no inventário consultado | `GenesisAlpha/depix-frontend#5` |
-| **PagarPiX** | `GenesisAlpha/pagarpix-platform` | `apps/web` | `pagarpix-natal-sandbox` | Sem ligação Git no inventário consultado | `GenesisAlpha/pagarpix-platform#6` |
+| **DePiX.Center** | `GenesisAlpha/depix-frontend` | `apps/web` | `depix-frontend` | Sem ligação Git no inventário consultado | `GenesisAlpha/depix-frontend#5` |
+| **PagarPiX** | `GenesisAlpha/pagarpix-platform` | `apps/web` | `pagarpix-platform` | Sem ligação Git no inventário consultado | `GenesisAlpha/pagarpix-platform#6` |
 
 ---
 
@@ -28,7 +28,7 @@ Na Vercel (planos com proteção de colaboração/Hobby/Team), um commit cujo `a
 - **Opção A (recomendada — CI/CD externo com `--prebuilt`):** o build é executado no GitHub Actions (`ubuntu-latest`, Node 24) e apenas o artefacto verificado é enviado via `vercel deploy --prebuilt` usando um `VERCEL_TOKEN` emitido pela conta proprietária `orbia7`. **Contorna integralmente o bloqueio de autor Git sem alterar membros do plano nem transferir repositórios.**
 - **Opção B (alternativa via Git oficial):** adicionar/aprovar o autor de commit ou membro GitHub autorizado nas definições de equipa `orbia7` e clicar *Redeploy* no preview do PR `#2`.
 
-### 2.2 `depix-center-sandbox` e `pagarpix-natal-sandbox` (Sem ligação Git)
+### 2.2 `depix-frontend` e `pagarpix-platform` (Sem ligação Git)
 Ambos suportam o **mesmo** workflow reproduzível CI/CD externo `--prebuilt` sem precisar religar ou recriar o projeto (ou, alternativamente, ligar o repositório Git existente em *Project Settings → Git* definindo `Root Directory = apps/web`, `Build Command = npm test && npm run build`, `Output Directory = dist`).
 
 ---
@@ -41,7 +41,7 @@ Em cada um dos 3 repositórios GitHub (`Settings → Secrets and variables → A
 | :--- | :--- | :--- |
 | `VERCEL_TOKEN` | Vercel `orbia7` → *Account Settings → Tokens* (escopo limitado ao team `orbia7`) | Preview deploy only |
 | `VERCEL_ORG_ID` | `team_...` de `https://vercel.com/orbia7` (via `.vercel/project.json` local do owner) | Org target |
-| `VERCEL_PROJECT_ID` | ID exato do projeto existente (`atlaswallet-frontend`, `depix-center-sandbox` ou `pagarpix-natal-sandbox`) | Projeto exato (zero duplicação) |
+| `VERCEL_PROJECT_ID` | ID exato do projeto existente (`atlaswallet-frontend`, `depix-frontend` ou `pagarpix-platform`) | Projeto exato (zero duplicação) |
 
 > **Nota sobre proteção dos previews:** confirmar em *Project Settings → Deployment Protection* que *Vercel Authentication* está ativo para *Preview Deployments*, garantindo URLs acessíveis apenas a utilizadores autorizados.
 
@@ -71,3 +71,10 @@ Template canónico (`ac-exec-001-ci-preview.yml`):
 - [ ] `GET /app/shared/manifest.json` retorna `version: "1.0.0"` com os 6 checksums SHA-256 exatos.
 - [ ] CSP ativo sem violações de console nem beacons de terceiros não autorizados (`ECO-01`).
 - [ ] **Nenhum PR promovido para produção** antes de fechar os gates de `AC-AUDIT-001/18-ACCEPTANCE-CRITERIA.md`.
+
+## 6. Atualização — Regularização In-Place Concluída (2026-12-22)
+
+Projetos renomeados in-place na equipa `orbia7` (IDs preservados, domínios HTTP 200 ininterruptos, zero duplicações):
+- `atlaswallet-frontend` (`prj_vy8iNzVfJ8rXJSX1WthwM4JYgqC2`) → `https://atlaswallet.org`
+- `depix-frontend` (antes `depix-center-sandbox`, `prj_AVyzInO48gQYaWp4t3gl6SlnEFZ8`) → `https://depix.center`
+- `pagarpix-platform` (antes `pagarpix-natal-sandbox`, `prj_AcwGtwGvhD3ypok8CvJ71CvWHyHn`) → `https://pagarpix.org`
