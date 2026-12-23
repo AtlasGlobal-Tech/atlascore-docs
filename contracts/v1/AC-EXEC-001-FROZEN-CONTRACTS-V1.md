@@ -167,7 +167,7 @@ export interface ConciergeMessageResponse {
 
 ---
 
-## 7. Propagação Segura BFF → Engine e Sanitização de Respostas (`BffEngineContextContract v1.1`)
+## 7. Propagação Segura BFF → Engine e Sanitização de Respostas (`BffEngineContextContract v1.2` / `v1-request-bound`)
 
 Em coordenação com o Hermes, toda operação protegida ou financeira mediada pelo BFF (`/api/engine`) nos três frontends (`atlaswallet-frontend`, `depix-frontend`, `pagarpix-platform`) obedece às seguintes regras invioláveis:
 
@@ -177,17 +177,44 @@ Em coordenação com o Hermes, toda operação protegida ou financeira mediada p
    - Organização/tenant autorizado e papel reconhecido (`owner`, `admin`, `operator`, `developer`, `finance_viewer`, `auditor`) derivados exclusivamente de fontes verificadas no servidor (`atlas_product_access_requests` / `user.app_metadata`, nunca `user_metadata` ou body do cliente);
    - Permissão efetiva para a ação (`charges:create`, `links:read`, `links:manage`, `wallets:read`, `wallets:write`, `finance:read`);
    - Rejeição imediata (`403 organization_forbidden`) se o cliente enviar `X-Atlas-Organization-Id`/`tenantId` fora do conjunto autorizado.
-2. **Assinatura HMAC-SHA256 obrigatória (zero contexto não assinado):**
+2. **Assinatura HMAC-SHA256 vinculada à requisição (`v1-request-bound`) — zero contexto não assinado:**
    - Nenhuma chamada protegida (`POST charge`, `GET activity`, `GET/POST links`, `GET/POST wallets`) é enviada ao Engine sem `ATLASCORE_CONTEXT_SIGNING_SECRET` (mínimo 32 caracteres). Na ausência do segredo, o BFF falha fechado com `503 context_signing_unconfigured` e mantém `financialEnabled: false`.
-   - Headers propagados do BFF para o Engine:
+   - Headers propagados do BFF para o Engine (9 headers obrigatórios):
      - `X-Atlas-User-Id`: UUID verificado do utilizador
      - `X-Atlas-Tenant-Id`: `tenant_id` verificado no servidor
      - `X-Atlas-Organization-Id`: `organization_id` verificado no servidor
      - `X-Atlas-Role`: papel efetivo validado
      - `X-Atlas-Product`: `atlaswallet` | `depix` | `pagarpix`
      - `X-Atlas-Context-Timestamp`: Unix epoch em segundos
-     - `X-Atlas-Context-Signature`: `v1=<hmac_sha256(ATLASCORE_CONTEXT_SIGNING_SECRET, "${ts}.${product}.${userId}.${tenantId}.${organizationId}.${role}")>`
-   - Quaisquer campos `tenantId`, `organizationId`, `userId`, `role`, `provider` ou `providerAccountId` enviados no body pelo cliente são removidos antes do encaminhamento.
+     - `X-Atlas-Context-Nonce`: 16–32 bytes aleatórios em hex (`^[a-f0-9]{32,64}$`), único por tentativa HTTP
+     - `X-Atlas-Body-Sha256`: SHA-256 hex em minúsculas dos bytes exatos do body (`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` para body vazio)
+     - `X-Atlas-Context-Signature`: `v1=<hmac_sha256(ATLASCORE_CONTEXT_SIGNING_SECRET, canonicalString)>`
+   - **String canónica (`canonicalString`, 12 linhas separadas por `\n`, sem `\r`/`\n` nos componentes):**
+     ```text
+     v1
+     <METHOD_UPPER>
+     <PATH>
+     <CANONICAL_QUERY>
+     <BODY_SHA256_HEX>
+     <PRODUCT>
+     <USER_ID>
+     <TENANT_ID>
+     <ORGANIZATION_ID>
+     <ROLE>
+     <TIMESTAMP_SECONDS>
+     <NONCE_HEX>
+     ```
+     onde `<CANONICAL_QUERY>` ordena pares `(key, value)` lexicograficamente por `key` e depois `value` e aplica `encodeURIComponent(k)=encodeURIComponent(v)` unidos por `&` (`''` se ausente).
+   - **Sequência obrigatória de validação no Engine (implementação Hermes):**
+     1. Rejeitar headers ausentes/malformados (`401 context_headers_invalid`).
+     2. Validar `X-Atlas-Body-Sha256 === sha256(rawBody)` via `timingSafeEqual` (`401 context_body_hash_mismatch`).
+     3. Validar expiração / clock skew `|now - ts| <= 60s` (`401 context_signature_expired`).
+     4. Validar `X-Atlas-Context-Signature` sobre `canonicalString` via `timingSafeEqual` (`401 context_signature_invalid`).
+     5. Consumir atomicamente `(tenant_id, nonce)` em replay store (Redis/Postgres) com TTL ≥ `180s` (`3 * maxSkew`) **somente após** o passo 4 passar, impedindo poluição/exaustão por tráfego não autenticado (`401 context_replay_detected`).
+   - **Preservação da idempotência financeira (regra de separação):**
+     - `X-Atlas-Context-Nonce` protege o envelope HTTP e **deve ser renovado a cada tentativa/retry**.
+     - `Idempotency-Key` / `externalId` identifica a intenção financeira e **permanece estável entre retries** (com o mesmo payload), garantindo que retries legítimos após timeout passem na verificação anti-replay e sejam deduplicados normalmente pelo Engine em `(tenant_id, external_id, request_hash)`.
+   - Quaisquer campos `tenantId`, `organizationId`, `userId`, `role`, `provider` ou `providerAccountId` enviados no body pelo cliente são removidos antes da serialização (`rawBody`) e assinatura.
 3. **Sanitização estrita das respostas do BFF (zero fuga interna/provider):**
    - `checkout`, `charge`, `links`, `wallets`, `activity` e erros upstream passam por sanitizadores explícitos que removem `id` interno, `tenantId`, `provider`, `providerChargeId`, `providerAccountId`, `failure_code` e stack/mensagens brutas do Engine.
 4. **Validação de origens de preview protegido:**

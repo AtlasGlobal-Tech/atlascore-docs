@@ -89,5 +89,5 @@ git push origin main
 A ativação de `ATLASCORE_FINANCIAL_ENABLED=true` (frontends) e `REAL_OPS_ENABLED=true` (Engine) é um **gate separado**, que só pode ocorrer após:
 - Sign-off explícito da Direção + Hermes;
 - Configuração de `ATLASCORE_CONTEXT_SIGNING_SECRET` (≥ 32 chars) idêntico entre BFF e Engine;
-- Verificação de `X-Atlas-Context-Signature` ativa no Engine e switch `ATLASCORE_ENGINE_API_VERSION=v1` validado após publicação dos endpoints `/v1` pelo Hermes;
+- Verificação `v1-request-bound` (`BffEngineContextContract v1.2`) de `X-Atlas-Context-Signature`, `X-Atlas-Body-Sha256`, expiração (`±60s`) e anti-replay `(tenant_id, nonce)` TTL ≥ `180s` ativa no Engine (mantendo `Idempotency-Key` estável entre retries), e switch `ATLASCORE_ENGINE_API_VERSION=v1` validado após publicação dos endpoints `/v1` pelo Hermes;
 - Validação em sandbox/piloto com tenant allowlistado de cobrança real, checkout neutro, webhook assinado e reconciliação de ledger.
