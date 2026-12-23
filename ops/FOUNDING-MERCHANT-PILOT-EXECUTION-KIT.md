@@ -1,9 +1,25 @@
 # AtlasCore — Founding Merchant Pilot Execution Kit (AC-LAUNCH-003)
 
-- **Candidato Piloto 1 (Prioritário):** `XPLAY.ORBIA.LIVE` (`slug: xplay-orbia-live`, `tenant_id: a1000001-0001-4000-8000-000000000001`)
-- **Candidato Piloto 2 (Expansão Pós-Validação):** `UltraPiXel.Digital` (`slug: ultrapixel-digital`, `tenant_id: a1000002-0002-4000-8000-000000000002`)
+- **Coorte de Pilotos Internos (Família Merchants / Comerciantes / Business):**
+  1. **Piloto #1 (Prioritário):** `XPLAY.ORBIA.LIVE` (`slug: xplay-orbia-live`, `tenant_id: a1000001-0001-4000-8000-000000000001`) — streaming / plataforma (Merchant API + links fixos).
+  2. **Piloto #2:** `UltraPiXel.Digital` (`slug: ultrapixel-digital`, `tenant_id: a1000002-0002-4000-8000-000000000002`) — serviços digitais / infoprodutos (Merchant API + links fixos).
+  3. **Piloto #3:** `AtlasClub (Club.AtlasHub.SI)` (`slug: atlasclub-atlashub-si`, `tenant_id: a1000003-0003-4000-8000-000000000003`) — formações, infoprodutos digitais e eventos/workshops (**PagarPiX** + conta **AtlasWallet**, links fixos + Merchant API).
+  4. **Piloto #4:** `MyPets (Projeto Social)` (`slug: mypets-social`, `tenant_id: a1000004-0004-4000-8000-000000000004`) — projeto social animal/pets: doações e infoprodutos (**PagarPiX** + links fixos + Merchant API).
+  5. **Piloto #5 (Plataforma em Preparação):** `Agora (Crowdfunding & Solidariedade)` (`slug: agora-crowdfunding`, `tenant_id: a1000005-0005-4000-8000-000000000005`) — plataforma de gestão de projetos de crowdfunding e solidariedade (fluxos **PagarPiX** integrados via API + wallets na **AtlasWallet**).
 - **Engine Live:** `https://api.atlascore.lat` (`atlascore-engine:mvp1a-3a2c548`, schema `015`)
-- **Estado Atual:** `REAL_OPS_ENABLED=false`, `REAL_OPS_WITHDRAWALS_ENABLED=false`, `ATLASCORE_FINANCIAL_ENABLED=false` (pronto para ativação controlada após aprovação explícita do piloto).
+- **Estado Atual:** `REAL_OPS_ENABLED=false`, `REAL_OPS_WITHDRAWALS_ENABLED=false`, `ATLASCORE_FINANCIAL_ENABLED=false` (todos os 5 tenants provisionados com contas `flipdepix`, `pixgo` e `sandbox`, mas fora da allowlist real até aprovação individual de cada piloto).
+
+---
+
+## 0. Matriz de Fluxos a Validar por Piloto Interno (Família Merchants / Business)
+
+| # | Projeto Piloto | `tenant_id` | Produtos AtlasCore | Fluxos Prioritários a Validar | Credenciais VPS (`0600`) |
+|---|---|---|---|---|---|
+| 1 | **XPLAY.ORBIA.LIVE** | `a1000001-0001-4000-8000-000000000001` | PagarPiX, DePiX, AtlasWallet | Merchant API (`/v1/charges`, webhooks), Checkout neutro, Links fixos | `/opt/atlascore/config/production/pilot-xplay.env` |
+| 2 | **UltraPiXel.Digital** | `a1000002-0002-4000-8000-000000000002` | PagarPiX, DePiX, AtlasWallet | Merchant API, Links fixos, Extrato & Reconciliação | Provisionado em `atlascore_pilot` |
+| 3 | **AtlasClub (`Club.AtlasHub.SI`)** | `a1000003-0003-4000-8000-000000000003` | PagarPiX + AtlasWallet | Links fixos (formações/eventos/workshops), Merchant API (infoprodutos), conta AtlasWallet | `/opt/atlascore/config/production/pilot-internal-merchants.env` |
+| 4 | **MyPets (Projeto Social)** | `a1000004-0004-4000-8000-000000000004` | PagarPiX + AtlasWallet | Links fixos de doação & infoprodutos, Merchant API, extrato transparente | `/opt/atlascore/config/production/pilot-internal-merchants.env` |
+| 5 | **Agora (Crowdfunding)** | `a1000005-0005-4000-8000-000000000005` | PagarPiX + AtlasWallet + DePiX | Integração plataforma via Merchant API + webhooks + wallets watch-only AtlasWallet | `/opt/atlascore/config/production/pilot-internal-merchants.env` |
 
 ---
 
