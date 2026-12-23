@@ -33,13 +33,24 @@
 
 ---
 
-## 2. Ordem Exata de Merge Coordenado
+## 2. Ordem Exata de Merge Coordenado (AC-LAUNCH-002)
 
-1. **Contratos e Runbook:** `AtlasGlobal-Tech/atlascore-docs#10` (`docs/ac-exec-001-contracts-v1-hermes-handoff` → `main`).
-2. **Bloco de Produtos (em paralelo / janela única coordenada):**
+1. **Contratos, Onboarding & Runbook:** `AtlasGlobal-Tech/atlascore-docs#10` (`docs/ac-exec-001-contracts-v1-hermes-handoff` → `main`) — estado `MERGEABLE / CLEAN`.
+2. **Backend Engine (com revisão independente substituta do Hermes + CI `$0` PG16 verde):** `AtlasGlobal-Tech/atlascore-engine#17` (`feat/ac-exec-001-mvp1a-engine` → `main`) — Commit Status `atlascore/local-ci-pg16-verified = success` sobre o SHA final.
+3. **Bloco de Produtos (em paralelo / janela única coordenada, `ATLASCORE_FINANCIAL_ENABLED=false`):**
    - `GenesisAlpha/atlaswallet-frontend#2` (`feat/ac-exec-001-mvp1-structural` → `main`)
    - `GenesisAlpha/depix-frontend#5` (`feat/ac-exec-001-mvp1-structural` → `main`)
    - `GenesisAlpha/pagarpix-platform#6` (`feat/ac-exec-001-mvp1-structural` → `main`)
+
+---
+
+## 2B. Piloto de Comerciantes Fundadores (Pós-Promoção, Gate Separado)
+
+- **Candidatos prioritários:** `XPLAY.ORBIA.LIVE` e `UltraPiXel.Digital` (início comercial previsto: 1 de janeiro de 2027).
+- **Providers verificados (sonda read-only live):**
+  - **FlipDePix (preferencial):** `GET /v1/api/fees` HTTP `200` (`accountVerified: true`, mín. `R$ 2,00`, máx. 1º depósito `R$ 500,00`); `GET /v1/api/wallets` HTTP `200` com carteira institucional Liquid registada (`liquidAddressId: "cmxqa7rwd031101lrikjyglln"`, `label: "PC_WIN"`, `isDefault: true`).
+  - **PixGo (alternativa compatível):** `GET /payments?external_id=...` autenticado (`404 PAYMENT_NOT_FOUND` / `400 MISSING_FILTER` sem `external_id`, confirmando reachability + auth); mín. `R$ 10,00`.
+- **Regras obrigatórias do piloto:** `REAL_OPS_ENABLED=true` **exige** `REAL_OPS_TENANTS` não vazia (allowlist vazia falha fechado com `403`), limites `PILOT_MAX_CHARGE_MINOR` e `PILOT_DAILY_VOLUME_MINOR` ativos, saques bloqueados (`REAL_OPS_WITHDRAWALS_ENABLED=false`), e comunicação explícita de custódia institucional provider-first (nunca autocustódia). Ver `docs/FOUNDING-MERCHANT-PILOT-ONBOARDING-2027.md`.
 
 ---
 
