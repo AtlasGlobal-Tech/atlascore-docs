@@ -1,17 +1,19 @@
 # AtlasCore — Coordinated Promotion & Rollback Runbook (MVP 1A)
 
-- **Escopo:** Promoção coordenada dos três produtos prioritários (`atlaswallet-frontend`, `depix-frontend`, `pagarpix-platform`) na equipa proprietária Vercel `orbia7` (`team_yf6TRvRYbnzyLRaujutMffT7`), Engine publicado em `https://api.atlascore.lat` (`AtlasGlobal-Tech/atlascore-engine#17` @ `5e1e764`, imagem `atlascore-engine:mvp1a-5e1e764`, schema `014`) e documentação/contratos (`atlascore-docs#10`).
+- **Escopo:** Promoção coordenada dos três produtos prioritários (`atlaswallet-frontend`, `depix-frontend`, `pagarpix-platform`) na equipa proprietária Vercel `orbia7` (`team_yf6TRvRYbnzyLRaujutMffT7`), Engine publicado em `https://api.atlascore.lat` (`AtlasGlobal-Tech/atlascore-engine#17` @ `deab98e`, imagem `atlascore-engine:mvp1a-deab98e`, schema `014`, Commit Status `atlascore/local-ci-pg16-verified = success`) e documentação/contratos (`atlascore-docs#10`).
 - **Política de segurança:** `ATLASCORE_FINANCIAL_ENABLED=false` e `REAL_OPS_ENABLED=false` permanecem desligados durante a promoção até ao fecho e assinatura formal do Gate Operacional Final.
 
-## 0. Estado Live Atual (MVP 1A Integrado em Preview)
+## 0. Estado Live Atual (MVP 1A Integrado em Preview — AC-LAUNCH-001)
 
-- **Engine (`https://api.atlascore.lat`):** imagem `atlascore-engine:mvp1a-5e1e764` (`schemaVersion: "014"`, `realOpsEnabled: false`, `bffContextRequired: true`).
-  - **Backup pré-migração:** `/opt/atlascore/backups/atlascore_pilot_pre_mvp1a_20261223T051757Z.dump` (SHA-256 `60f04827c3bc6725abc4fe728185bc8d4dc4d60c76d47c8df287914e231794d6`).
-  - **Rollback Engine preservado:** `/opt/atlascore/runtime/engine-375b9ae` + `atlascore-engine:pilot-5d9fbcf-fix-routing-uuid`.
-- **Previews protegidos `orbia7` ligados ao Engine `/v1` live (`engineConfigured: true`, `contextSigningConfigured: true`, `health: 200 ok ready`, `POST charge` sem sessão `401`):**
-  - AtlasWallet (`128e5da`): `https://atlaswallet-frontend-bjnjv17aj-orbia7.vercel.app`
-  - DePiX.Center (`7e45b27`): `https://depix-frontend-o1u3qo20t-orbia7.vercel.app`
-  - PagarPiX (`2f71b2b`): `https://pagarpix-platform-afkgmzv8e-orbia7.vercel.app`
+- **Engine (`https://api.atlascore.lat`):** imagem `atlascore-engine:mvp1a-deab98e` (`commit: "deab98e"`, `schemaVersion: "014"`, `realOpsEnabled: false`, `bffContextRequired: true`, `/readyz` `200 ready`, `/v1/*` sem auth `401`).
+  - **Backup pré-lançamento:** `/opt/atlascore/backups/atlascore_pilot_pre_launch_20261223T152917Z.dump` (154 954 bytes, `pg_restore --list` 352 linhas OK · SHA-256 `29b21458823803297707a9605c5b49f647afef333313ae9e651c46688ec6eb69`).
+  - **Backup pré-migração anterior:** `/opt/atlascore/backups/atlascore_pilot_pre_mvp1a_20261223T051757Z.dump` (SHA-256 `60f04827c3bc6725abc4fe728185bc8d4dc4d60c76d47c8df287914e231794d6`).
+  - **Rollback Engine preservado:** `/opt/atlascore/runtime/engine-375b9ae` (`atlascore-engine:pilot-5d9fbcf-fix-routing-uuid`) e `/opt/atlascore/runtime/engine-mvp1a-5e1e764` (`atlascore-engine:mvp1a-5e1e764`).
+- **Previews protegidos `orbia7` ligados ao Atlas ID (`configured: true`, `signup: false`) + Engine `/v1` live (`engineConfigured: true`, `contextSigningConfigured: true`, `health: 200 ok ready`, `POST charge` / `GET wallets|links|activity` sem sessão `401`):**
+  - AtlasWallet (`128e5da`): `https://atlaswallet-frontend-4q1kuckyf-orbia7.vercel.app`
+  - DePiX.Center (`7e45b27`): `https://depix-frontend-hiuvrazhv-orbia7.vercel.app`
+  - PagarPiX (`2f71b2b`): `https://pagarpix-platform-ecr16pz6x-orbia7.vercel.app`
+- **CI Independente a Custo Zero (`$0`):** `scripts/ci-verify-local.sh deab98e` → `99/99` PASS em PostgreSQL 16 real (`0` skipped, `brain-postgres.test.js` PASS, `FORCE RLS` fail-closed `0 -> 1`, replay nonce `1 -> 0`, `ac003-sandbox` + `pg_dump/pg_restore` `001..014` PASS). Ver `ops/ZERO-COST-INDEPENDENT-CI-AND-GOVERNANCE.md`.
 - **Rollback rápido do Engine (Atlas-VPS):**
   ```bash
   sudo docker compose -p atlascore-pilot --env-file /opt/atlascore/config/production/engine.env --env-file /opt/atlascore/config/production/pixgo.env --env-file /opt/atlascore/config/production/flipdepix.env -f /opt/atlascore/runtime/engine-375b9ae/ops/pilot/compose.pilot.yaml up -d --no-deps --force-recreate engine ingress
