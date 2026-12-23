@@ -1,0 +1,93 @@
+# AtlasCore — Coordinated Promotion & Rollback Runbook (MVP 1A)
+
+- **Escopo:** Promoção coordenada dos três produtos prioritários (`atlaswallet-frontend`, `depix-frontend`, `pagarpix-platform`) na equipa proprietária Vercel `orbia7` (`team_yf6TRvRYbnzyLRaujutMffT7`) e documentação/contratos (`atlascore-docs`).
+- **Política de segurança:** `ATLASCORE_FINANCIAL_ENABLED=false` e `REAL_OPS_ENABLED=false` permanecem desligados durante a promoção até ao fecho e assinatura formal do Gate Operacional Final.
+
+---
+
+## 1. Gate de Pré-Promoção (Obrigatório antes de qualquer merge)
+
+- [ ] CI remota verde nos 3 PRs de frontend (`atlaswallet-frontend#2`, `depix-frontend#5`, `pagarpix-platform#6`).
+- [ ] Testes de autorização BFF `/api/engine` (401 sem sessão, 403 sem aprovação/org/papel/permissão, `503 context_signing_unconfigured` sem segredo HMAC, sanitização SEC-07, origem de preview sem wildcard, compatibilidade `/v1`) a 100% PASS nos 3 repositórios.
+- [ ] 3 previews protegidos na `orbia7` validados: `ANON 302`, `/app/ 200`, `/api/engine?action=capabilities 200` (`financialEnabled: false`, `authzRequired: true`), `POST /api/engine?action=charge` sem sessão `401 unauthenticated`.
+- [ ] Verificação visual Desktop (1440×900) e Mobile (390×844): `0px` overflow, `0` erros JS, `0` imagens partidas, zero regressão visual face à produção publicada.
+- [ ] Revisão mútua com o Hermes concluída no `atlascore-docs#10` (validação de `X-Atlas-Context-Signature` e endpoints operacionais `/v1` do Engine).
+- [ ] `0` fugas de segredos/tokens/IPs nos diffs dos 4 PRs.
+
+---
+
+## 2. Ordem Exata de Merge Coordenado
+
+1. **Contratos e Runbook:** `AtlasGlobal-Tech/atlascore-docs#10` (`docs/ac-exec-001-contracts-v1-hermes-handoff` → `main`).
+2. **Bloco de Produtos (em paralelo / janela única coordenada):**
+   - `GenesisAlpha/atlaswallet-frontend#2` (`feat/ac-exec-001-mvp1-structural` → `main`)
+   - `GenesisAlpha/depix-frontend#5` (`feat/ac-exec-001-mvp1-structural` → `main`)
+   - `GenesisAlpha/pagarpix-platform#6` (`feat/ac-exec-001-mvp1-structural` → `main`)
+
+---
+
+## 3. Promoção Definitiva na Vercel (`orbia7`)
+
+Registar previamente os IDs das deployments atuais em produção para rollback imediato:
+
+```powershell
+vercel ls atlaswallet-frontend --scope orbia7 --environment production
+vercel ls depix-frontend --scope orbia7 --environment production
+vercel ls pagarpix-platform --scope orbia7 --environment production
+```
+
+Promover cada projeto (via build `--prebuilt --prod` a partir de staging limpo após merge em `main`, mantendo `ATLASCORE_FINANCIAL_ENABLED=false`):
+
+```powershell
+# 1. AtlasWallet (prj_vy8iNzVfJ8rXJSX1WthwM4JYgqC2) -> https://atlaswallet.org
+vercel deploy --prebuilt --prod --scope orbia7 --yes
+
+# 2. DePiX.Center (prj_AVyzInO48gQYaWp4t3gl6SlnEFZ8) -> https://depix.center
+vercel deploy --prebuilt --prod --scope orbia7 --yes
+
+# 3. PagarPiX (prj_AcwGtwGvhD3ypok8CvJ71CvWHyHn) -> https://pagarpix.org
+vercel deploy --prebuilt --prod --scope orbia7 --yes
+```
+
+---
+
+## 4. Smoke Checks Pós-Promoção (Obrigatórios em ≤ 5 min)
+
+Para cada domínio (`https://atlaswallet.org`, `https://depix.center`, `https://pagarpix.org`):
+
+1. `GET /` e `GET /app/` → HTTP `200`.
+2. `GET /api/engine?action=capabilities` → HTTP `200` com `financialEnabled: false`, `authzRequired: true`.
+3. `GET /api/engine?action=capabilities` com origem `*.vercel.app` (via cabeçalho/URL de preview contra produção) → HTTP `403 invalid_origin` (confirma zero relaxamento em produção).
+4. `POST /api/engine?action=charge` sem cookie `__Host-atlas_id` → HTTP `401 unauthenticated`.
+5. Cabeçalhos CSP (`script-src 'self'`, sem `unsafe-inline`, sem beacons externos) e `Cache-Control: no-store` em `/api/*`.
+
+---
+
+## 5. Procedimento de Rollback Imediato (< 2 min)
+
+### A. Rollback instantâneo na Vercel (sem aguardar rebuild)
+
+```powershell
+# Reverter instantaneamente cada projeto para a deployment anterior validada:
+vercel rollback <PREVIOUS_ATLASWALLET_DEPLOYMENT_URL> --scope orbia7 --yes
+vercel rollback <PREVIOUS_DEPIX_DEPLOYMENT_URL> --scope orbia7 --yes
+vercel rollback <PREVIOUS_PAGARPIX_DEPLOYMENT_URL> --scope orbia7 --yes
+```
+
+### B. Rollback em Git (se necessário reverter o merge em `main`)
+
+```powershell
+git checkout main && git pull origin main
+git revert -m 1 <MERGE_COMMIT_SHA> --no-edit
+git push origin main
+```
+
+---
+
+## 6. Gate Final para Ativação Financeira (Pós-Promoção)
+
+A ativação de `ATLASCORE_FINANCIAL_ENABLED=true` (frontends) e `REAL_OPS_ENABLED=true` (Engine) é um **gate separado**, que só pode ocorrer após:
+- Sign-off explícito da Direção + Hermes;
+- Configuração de `ATLASCORE_CONTEXT_SIGNING_SECRET` (≥ 32 chars) idêntico entre BFF e Engine;
+- Verificação de `X-Atlas-Context-Signature` ativa no Engine e switch `ATLASCORE_ENGINE_API_VERSION=v1` validado após publicação dos endpoints `/v1` pelo Hermes;
+- Validação em sandbox/piloto com tenant allowlistado de cobrança real, checkout neutro, webhook assinado e reconciliação de ledger.

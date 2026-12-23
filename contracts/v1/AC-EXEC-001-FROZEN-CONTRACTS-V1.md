@@ -164,3 +164,46 @@ export interface ConciergeMessageResponse {
 ```
 
 - **Invariante (`AI-01`/`AI-02`):** MVP 1 habilita exclusivamente `L1_GUIDANCE`, `L2_AUTHORIZED_READ` (com token escopado da sessão do usuário, nunca memória compartilhada entre tenants) e handoff humano. Ações financeiras (`L4`→`L5`) exigem aprovação explícita do usuário + step-up fora do LLM.
+
+---
+
+## 7. Propagação Segura BFF → Engine e Sanitização de Respostas (`BffEngineContextContract v1.1`)
+
+Em coordenação com o Hermes, toda operação protegida ou financeira mediada pelo BFF (`/api/engine`) nos três frontends (`atlaswallet-frontend`, `depix-frontend`, `pagarpix-platform`) obedece às seguintes regras invioláveis:
+
+1. **Autorização obrigatória antes do Engine:** O token servidor-servidor (`ATLASCORE_ENGINE_TOKEN`) **nunca substitui** a autorização do utilizador. O BFF valida obrigatoriamente, nesta ordem:
+   - Cookie `__Host-atlas_id` verificado em `GET /auth/v1/user` (e-mail confirmado, não anónimo);
+   - Aprovação do produto em `atlas_product_access_requests` (`status === 'approved'`);
+   - Organização/tenant autorizado e papel reconhecido (`owner`, `admin`, `operator`, `developer`, `finance_viewer`, `auditor`) derivados exclusivamente de fontes verificadas no servidor (`atlas_product_access_requests` / `user.app_metadata`, nunca `user_metadata` ou body do cliente);
+   - Permissão efetiva para a ação (`charges:create`, `links:read`, `links:manage`, `wallets:read`, `wallets:write`, `finance:read`);
+   - Rejeição imediata (`403 organization_forbidden`) se o cliente enviar `X-Atlas-Organization-Id`/`tenantId` fora do conjunto autorizado.
+2. **Assinatura HMAC-SHA256 obrigatória (zero contexto não assinado):**
+   - Nenhuma chamada protegida (`POST charge`, `GET activity`, `GET/POST links`, `GET/POST wallets`) é enviada ao Engine sem `ATLASCORE_CONTEXT_SIGNING_SECRET` (mínimo 32 caracteres). Na ausência do segredo, o BFF falha fechado com `503 context_signing_unconfigured` e mantém `financialEnabled: false`.
+   - Headers propagados do BFF para o Engine:
+     - `X-Atlas-User-Id`: UUID verificado do utilizador
+     - `X-Atlas-Tenant-Id`: `tenant_id` verificado no servidor
+     - `X-Atlas-Organization-Id`: `organization_id` verificado no servidor
+     - `X-Atlas-Role`: papel efetivo validado
+     - `X-Atlas-Product`: `atlaswallet` | `depix` | `pagarpix`
+     - `X-Atlas-Context-Timestamp`: Unix epoch em segundos
+     - `X-Atlas-Context-Signature`: `v1=<hmac_sha256(ATLASCORE_CONTEXT_SIGNING_SECRET, "${ts}.${product}.${userId}.${tenantId}.${organizationId}.${role}")>`
+   - Quaisquer campos `tenantId`, `organizationId`, `userId`, `role`, `provider` ou `providerAccountId` enviados no body pelo cliente são removidos antes do encaminhamento.
+3. **Sanitização estrita das respostas do BFF (zero fuga interna/provider):**
+   - `checkout`, `charge`, `links`, `wallets`, `activity` e erros upstream passam por sanitizadores explícitos que removem `id` interno, `tenantId`, `provider`, `providerChargeId`, `providerAccountId`, `failure_code` e stack/mensagens brutas do Engine.
+4. **Validação de origens de preview protegido:**
+   - Em produção (`VERCEL_ENV !== 'preview'`), apenas as origens canónicas de cada produto são aceites (zero relaxamento).
+   - Em preview protegido (`VERCEL_ENV === 'preview'`), apenas `https://${VERCEL_URL}`, `https://${VERCEL_BRANCH_URL}` (regex estrita `^[a-z0-9-]+\.vercel\.app$`) e entradas exatas sem wildcard (`*`) de `ATLASCORE_PREVIEW_ORIGINS` são aceites.
+5. **Compatibilidade `/api` ↔ `/v1` e Inventário de Endpoints do Engine (`main@6b173007`):**
+   - O BFF seleciona o prefixo de rota via `ATLASCORE_ENGINE_API_VERSION` (`'api'` por defeito para compatibilidade imediata com `atlascore-engine@main`, ou `'v1'` assim que o Hermes publicar os contratos `/v1`).
+
+| Capacidade BFF | Rota atual (`api`) | Rota alvo (`v1`) | Estado em `atlascore-engine@main` (`6b173007`) |
+|---|---|---|---|
+| Saúde / Prontidão | `GET /health`, `GET /readyz` | `GET /health`, `GET /readyz` | **Disponível** |
+| Checkout público | `GET /api/checkouts/:token` | `GET /v1/checkout-sessions/:token` | `/api` **disponível** · `/v1` aguarda Hermes |
+| Criar cobrança | `POST /api/charges` | `POST /v1/charges` | `/api` **disponível** · `/v1` aguarda Hermes |
+| Listar cobranças | — | `GET /v1/charges` | **Aguarda Hermes** |
+| Links de pagamento | `GET/POST /api/links` | `GET/POST /v1/payment-links` | **Aguarda Hermes** (BFF devolve `501` honesto) |
+| Atividade / Extrato | `GET /api/activity` | `GET /v1/ledger/statements` | **Aguarda Hermes** (BFF devolve `501` honesto) |
+| Carteiras watch-only | `GET/POST /api/wallets` | `GET/POST /v1/wallets` | **Aguarda Hermes** (BFF devolve `501` honesto) |
+| Webhooks Merchant | — | `POST /v1/webhooks/endpoints` | **Aguarda Hermes** |
+| Verificação `X-Atlas-Context-Signature` | Middleware Engine | Middleware Engine | **Aguarda Hermes** (BFF já exige e assina) |
