@@ -16,7 +16,7 @@
 | # | Projeto Piloto | `tenant_id` | Produtos AtlasCore | Fluxos Prioritários a Validar | Credenciais VPS (`0600`) |
 |---|---|---|---|---|---|
 | 1 | **XPLAY.ORBIA.LIVE** | `a1000001-0001-4000-8000-000000000001` | PagarPiX, DePiX, AtlasWallet | Merchant API (`/v1/charges`, webhooks), Checkout neutro, Links fixos | `/opt/atlascore/config/production/pilot-xplay.env` |
-| 2 | **UltraPiXel.Digital** | `a1000002-0002-4000-8000-000000000002` | PagarPiX, DePiX, AtlasWallet | Merchant API, Links fixos, Extrato & Reconciliação | Provisionado em `atlascore_pilot` |
+| 2 | **UltraPiXel.Digital** | `a1000002-0002-4000-8000-000000000002` | PagarPiX, DePiX, AtlasWallet | Merchant API, Links fixos, Extrato & Reconciliação | ⚠️ Sem API key ativa em `tenant_api_keys` (provisionar antes do Piloto #2) |
 | 3 | **AtlasClub (`Club.AtlasHub.SI`)** | `a1000003-0003-4000-8000-000000000003` | PagarPiX + AtlasWallet | Links fixos (formações/eventos/workshops), Merchant API (infoprodutos), conta AtlasWallet | `/opt/atlascore/config/production/pilot-internal-merchants.env` |
 | 4 | **MyPets (Projeto Social)** | `a1000004-0004-4000-8000-000000000004` | PagarPiX + AtlasWallet | Links fixos de doação & infoprodutos, Merchant API, extrato transparente | `/opt/atlascore/config/production/pilot-internal-merchants.env` |
 | 5 | **Agora (Crowdfunding)** | `a1000005-0005-4000-8000-000000000005` | PagarPiX + AtlasWallet + DePiX | Integração plataforma via Merchant API + webhooks + wallets watch-only AtlasWallet | `/opt/atlascore/config/production/pilot-internal-merchants.env` |
@@ -61,3 +61,15 @@
    - Confirmar que qualquer timeout/erro ambíguo marca `status = 'ambiguous'` (`202`) sem trocar automaticamente de PSP.
 3. **Desligamento Instantâneo (Rollback do Gate Financeiro < 10s):**
    - Repor `REAL_OPS_ENABLED=false` em `/opt/atlascore/config/production/bff-context.env` e executar `docker compose -p atlascore-pilot up -d --no-deps --force-recreate engine`.
+
+---
+
+## 4. Pré-Condições Operacionais Verificadas (`AC-OPS-006`, 2026-12-26)
+
+Antes de ativar `REAL_OPS_ENABLED=true` para `XPLAY.ORBIA.LIVE`, concluir e validar as 5 pré-condições comprovadas no tour operacional:
+
+1. **Engine P0 (`fix/ac-ops-006-flipdepix-wallets-and-outbox`):** integrar e publicar a imagem do Engine com a correção do parser `FlipDePixAdapter.listWallets()` (`{ addresses: [{ id, liquidAddress, ... }], otpRequired }`) e o agendamento do worker `startOutboxWorker()` em `src/server.ts` para entrega efetiva da tabela `webhook_outbox`.
+2. **Routing & Webhooks por Piloto:** os 5 tenants pilotos possuem `provider_accounts` ativos (`flipdepix`, `pixgo`, `sandbox`), mas têm atualmente **`0` linhas** em `routing_policies`, `merchant_webhook_endpoints`, `payment_links` e `wallets` — configurar pelo menos `routing_policies` e `merchant_webhook_endpoints` para `XPLAY.ORBIA.LIVE` antes da 1ª cobrança real.
+3. **API Key `UltraPiXel.Digital`:** `ultrapixel-digital` possui `0` chaves ativas em `tenant_api_keys` (os outros 4 pilotos têm 1 chave cada); provisionar credencial `0600` antes de iniciar o Piloto #2.
+4. **Supabase `AtlasCore-db` (`qqirtbbqtaecbohuourk`) RBAC:** atribuir `organization_id`/`tenant_id`/`role` em `raw_app_meta_data` (server-side) e aprovação `atlaswallet` em `public.atlas_product_access_requests` para que o BFF (`lib/engine.mjs`) autorize chamadas autenticadas da UI ao Engine.
+5. **Saúde de Disco & Backups (`Atlas-VPS`):** limpar os `21,4 GiB` de tarballs recursivos obsoletos de `2026-12-18` em `/opt/atlascore/backups/daily/` (disco a `84%`) mediante autorização da Direção e agendar cron/timer diário de `pg_dump` com retenção e exclusão do diretório `backups/`.
