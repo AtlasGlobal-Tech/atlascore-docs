@@ -32,5 +32,5 @@
 
 - **Tenant Engine:** `agora-crowdfunding`
 - **Webhook Endpoint Registado:** `https://api.agora.charity/api/v1/webhooks/pagarpix` (ativo no Engine DB, `whsec_…0d10`, eventos `charge.created`, `charge.paid`, `charge.expired`, `charge.refunded`; alias compatível `/webhooks/atlascore`)
-- **Carteira Liquid Atribuída:** Watch-only individual (`assigned_watch_only`, zero chaves privadas no servidor). **Gate de Recuperabilidade do Signer:** endereços `ex1q...` derivados em modo watch-only são apenas de homologação/observação e **não devem receber depósitos reais**; liquidação real DePiX usa exclusivamente endereços com signer recuperável verificado (`PC_WIN` via FlipDePiX; PixGo API é apenas BRL e exige painel + OTP para DePiX).
-- **Política de Levantamentos:** Automático (gated até ativação monetária) e Manual (ticket operacional no `https://console.atlascore.lat`)
+- **Carteira Liquid Institucional (Master Reception Wallet):** `PC_WIN` (`institutional_settlement_vault_not_self_custody`, zero chaves privadas no servidor). Os 3 endereços `ex1q...` derivados por hash SHA-256 foram **invalidados** e o gerador desativado — depósitos reais usam exclusivamente `PC_WIN` (FlipDePiX) ou signer externo recuperável verificado (PixGo API é apenas BRL e exige painel + OTP para DePiX).
+- **Política de Levantamentos:** Modo A (Direto Assistido com reserva atómica, ticket operacional e alerta sanitizado Telegram) e Modo B (Análise Manual via Command Center `https://console.atlascore.lat`)
