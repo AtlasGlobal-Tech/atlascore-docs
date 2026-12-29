@@ -14,7 +14,7 @@
 | **Autenticação Externa** | `Authorization: Bearer atm_test_<56_hex>` / `atm_live_<56_hex>` |
 | **Tarifa Base** | `6,90%` + `R$ 0,00` fixo · Libertação `D+1 calendário` (`America/Sao_Paulo`) |
 | **Links Suportados** | `fixed` (preço fixo reutilizável), `temporary` (workshop/lote com expiração), `permanent` (inscrição contínua) |
-| **Carteira Liquid Atribuída** | Watch-only individual (`assigned_watch_only`, zero chaves privadas armazenadas) |
+| **Carteira Liquid Atribuída** | Watch-only individual (`assigned_watch_only`, zero chaves privadas armazenadas — *Gate de Recuperabilidade do Signer:* endereço `ex1q...` de homologação **não deve receber depósitos reais**; liquidação real DePiX usa exclusivamente endereço com signer recuperável verificado como `PC_WIN` via FlipDePiX; PixGo API apenas BRL) |
 
 ---
 

@@ -17,8 +17,8 @@
 | **Teto Novo Utilizador** | `R$ 200,00` por transação (`payerTier: "new_user"`) |
 | **Limite Diário CPF/CNPJ** | `R$ 6.000,00/dia` (controlo atómico concorrente, `America/Sao_Paulo`) |
 | **Libertação de Fundos** | `D+1 calendário` (inclui fins de semana e feriados, sujeito a liquidação reconciliada e fundos efetivos) |
-| **Carteira Liquid Atribuída** | Watch-only individual (`custodyModel: assigned_watch_only`, **zero chaves privadas no backend**) |
-| **Master Reception Wallet (Institucional)** | `PC_WIN` (`cmxqa7rwd031101lrikjyglln`, Liquid Mainnet, ativo DePix `02f22f8d9c76ab41661a2729e4752e2c5d1a263012141b86ea98af5472df5189`) |
+| **Carteira Liquid Atribuída** | Watch-only individual (`custodyModel: assigned_watch_only`, **zero chaves privadas no backend** — *Gate de Recuperabilidade do Signer:* endereço `ex1q...` de homologação **não deve receber depósitos reais**; liquidação real DePiX usa exclusivamente endereço com signer recuperável verificado como `PC_WIN`) |
+| **Master Reception Wallet (Institucional)** | `PC_WIN` (`cmxqa7rwd031101lrikjyglln`, Liquid Mainnet, ativo DePix `02f22f8d9c76ab41661a2729e4752e2c5d1a263012141b86ea98af5472df5189` · FlipDePiX primário; PixGo API apenas BRL, sem DePiX automático via API) |
 
 ---
 
